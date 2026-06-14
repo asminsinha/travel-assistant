@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Budget Planner - Travel Assistant</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f0f0f0; color: #333; }
+        h1 { color: #FF0000; text-align: center; padding-top: 15px; }
+        h2 { color: #0000FF; text-align: center; }
+        .nav-menu { list-style: none; padding: 10px 0; text-align: center; background-color: #dddddd; margin: 0; }
+        .nav-menu li { display: inline-block; margin: 0 8px; }
+        .nav-menu li a { text-decoration: none; color: #333; font-weight: 600; }
+        .nav-menu li a:hover { color: #FF0000; }
+        hr { border: 2px solid #ccc; margin: 20px 0; }
+
+        .budget-wrapper { max-width: 900px; margin: 20px auto; display: flex; gap: 20px; padding: 20px; }
+        .calc-card { flex: 1; background: white; padding: 25px; border: 3px solid #0000FF; box-shadow: 10px 10px 0px #ccc; }
+        .summary-card { flex: 1; background: #333; color: white; padding: 25px; border: 3px solid #FF0000; text-align: center; transition: transform 0.5s; }
+        
+        label { display: block; font-weight: bold; margin-top: 15px; color: #0000FF; }
+        input, select { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #999; box-sizing: border-box; font-size: 14px; }
+        .hint-text { font-size: 11px; color: #666; font-style: italic; margin-top: 4px; }
+
+        .discount-zone { margin-top: 20px; padding: 10px; background: #eef; border-left: 5px solid #FF0000; }
+        .discount-btn { background: #FF0000; color: white; border: none; padding: 8px 12px; margin: 5px; cursor: pointer; font-size: 12px; transition: transform 0.3s; }
+        .discount-btn:hover { transform: scale(1.1); background: #0000FF; }
+
+        .total-display { font-size: 48px; color: #00FFFF; margin: 20px 0; }
+        .savings-display { color: #FF0000; font-weight: bold; height: 20px; font-size: 14px; }
+
+        .lang-bn { display: none; }
+        .lang-btn { 
+            position: fixed; 
+            top: 15px; 
+            right: 20px; 
+            background-color: #FF0000; 
+            color: white; 
+            border: 2px solid white; 
+            padding: 5px 12px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            z-index: 1000; 
+            border-radius: 4px;
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <button class="lang-btn" onclick="toggleLanguage()">EN / বাংলা</button>
+
+    <h1 id="welcomeHeader">
+        <span class="lang-en">Budget Planner</span>
+        <span class="lang-bn">বাজেট প্ল্যানার</span>
+    </h1>
+    <ul class="nav-menu">
+        <li><a href="index.html"><span class="lang-en">1. Home</span><span class="lang-bn">১. হোম</span></a></li>
+        <li><a href="planner.html"><span class="lang-en">2. Sign in</span><span class="lang-bn">২. সাইন ইন</span></a></li>
+        <li><a href="destination_list.html"><span class="lang-en">3. Destinations List</span><span class="lang-bn">৩. গন্তব্য তালিকা</span></a></li>
+        <li><a href="budget.html" style="color:red"><span class="lang-en">4. Budget Planner</span><span class="lang-bn">৪. বাজেট প্ল্যানার</span></a></li>
+        <li><a href="weather.html"><span class="lang-en">5. Weather Conditions</span><span class="lang-bn">৫. আবহাওয়ার খবর</span></a></li>
+        <li><a href="local_env.html"><span class="lang-en">6. Local Environment</span><span class="lang-bn">৬. স্থানীয় পরিবেশ</span></a></li>
+        <li><a href="culture.html"><span class="lang-en">7. Culture Guide</span><span class="lang-bn">৭. সংস্কৃতি নির্দেশিকা</span></a></li>
+        <li><a href="gallery.html"><span class="lang-en">8. Photo Gallery</span><span class="lang-bn">৮. ফটো গ্যালারি</span></a></li>
+        <li><a href="about.html"><span class="lang-en">9. About Us</span><span class="lang-bn">৯. আমাদের সম্পর্কে</span></a></li>
+        <li><a href="contact.html"><span class="lang-en">10. Contact Us</span><span class="lang-bn">১০. যোগাযোগ করুন</span></a></li>
+    </ul>
+    <hr>
+
+    <div class="budget-wrapper">
+        <div class="calc-card">
+            <h2>
+                <span class="lang-en">Cost Estimation</span>
+                <span class="lang-bn">খরচ হিসাব</span>
+            </h2>
+            
+            <label><span class="lang-en">Destination Name</span><span class="lang-bn">গন্তব্যের নাম</span></label>
+            <input list="locations" id="dest" placeholder="Type or select a city..." oninput="autoEstimate()">
+            <datalist id="locations">
+                <option value="Paris"><option value="London"><option value="Tokyo">
+                <option value="New York"><option value="Dubai"><option value="Goa">
+                <option value="Bali"><option value="Singapore"><option value="Rome">
+                <option value="Kolkata"><option value="Egypt"><option value="Chennai">
+                <option value="Chisen">
+            </datalist>
+            <div class="hint-text">
+                <span class="lang-en">Prices auto-load when destination is selected.</span>
+                <span class="lang-bn">গন্তব্য নির্বাচন করলে দাম স্বয়ংক্রিয়ভাবে লোড হবে।</span>
+            </div>
+            
+            <label><span class="lang-en">Flight/Travel Cost (Rs)</span><span class="lang-bn">বিমান/ভ্রমণ খরচ (টাকা)</span></label>
+            <input type="number" id="flight" value="0" oninput="calculate()">
+            
+            <label><span class="lang-en">Hotel Price per Night (Rs)</span><span class="lang-bn">প্রতি রাতে হোটেলের ভাড়া (টাকা)</span></label>
+            <input type="number" id="hotel" value="0" oninput="calculate()">
+            
+            <label><span class="lang-en">Number of Nights</span><span class="lang-bn">রাত সংখ্যা</span></label>
+            <input type="number" id="nights" value="1" oninput="calculate()">
+            
+            <label><span class="lang-en">Daily Food/Local Spending (Rs)</span><span class="lang-bn">দৈনিক খাবার/স্থানীয় খরচ (টাকা)</span></label>
+            <input type="number" id="daily" value="0" oninput="calculate()">
+
+            <div class="discount-zone">
+                <p style="font-weight: bold; margin-top:0; color: #333;">
+                    <span class="lang-en">Available Rewards:</span>
+                    <span class="lang-bn">উপলব্ধ পুরস্কার:</span>
+                </p>
+                <button class="discount-btn" onclick="applyDiscount(0.1,'Seasonal 10%')">
+                    <span class="lang-en">Seasonal (10% Off)</span><span class="lang-bn">মৌসুমী (১০% ছাড়)</span>
+                </button>
+                <button class="discount-btn" onclick="applyDiscount(0.2,'Early Bird 20%')">
+                    <span class="lang-en">Early Bird (20% Off)</span><span class="lang-bn">আর্লি বার্ড (২০% ছাড়)</span>
+                </button>
+                <button class="discount-btn" onclick="applyDiscount(500,'Loyalty Voucher')">
+                    <span class="lang-en">-Rs 500 Voucher</span><span class="lang-bn">-৫০০ টাকা ভাউচার</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="summary-card" id="summaryCard">
+            <h2 style="color: lavender;">
+                <span class="lang-en">Total Estimate</span>
+                <span class="lang-bn">মোট আনুমানিক খরচ</span>
+            </h2>
+            <div class="total-display" id="totalPrice">Rs 0</div>
+            <p id="breakdown">
+                <span class="lang-en">Enter details to see calculation</span>
+                <span class="lang-bn">হিসাব দেখতে তথ্য লিখুন</span>
+            </p>
+            <div class="savings-display" id="savingsText"></div>
+            <br>
+            <button onclick="calculate()" style="width:100%; height:50px; cursor:pointer; background:#0000FF; color:white; border:none; font-weight:bold; font-size:16px;">
+                <span class="lang-en">REMOVE DISCOUNTS</span><span class="lang-bn">ছাড় সরান</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const travelData={
+            "Paris":{flight:65000,hotel:12000,daily:5000},
+            "London":{flight:70000,hotel:15000,daily:6000},
+            "Tokyo":{flight:55000,hotel:9000,daily:4500},
+            "Kolkata":{flight:6000,hotel:4000,daily:3000},
+            "Dubai":{flight:25000,hotel:8000,daily:4000},
+            "Goa":{flight:5000,hotel:3500,daily:2000},
+            "Egypt":{flight:45000,hotel:11000,daily:4000},
+            "Chisen":{flight:30000,hotel:5000,daily:2500} // Added Chisen data
+        };
+
+        function toggleLanguage() {
+            const isEnglish = document.querySelector('.lang-bn').style.display !== 'inline';
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isEnglish ? 'none' : 'inline');
+            document.querySelectorAll('.lang-bn').forEach(el => el.style.display = isEnglish ? 'inline' : 'none');
+            
+            const destInput = document.getElementById('dest');
+            destInput.placeholder = isEnglish ? "একটি শহর টাইপ করুন বা নির্বাচন করুন..." : "Type or select a city...";
+            calculate();
+        }
+
+        function autoEstimate(){
+            const d=document.getElementById('dest').value;
+            const info=travelData[d];
+            if(info){
+                document.getElementById('flight').value=info.flight;
+                document.getElementById('hotel').value=info.hotel;
+                document.getElementById('daily').value=info.daily;
+                calculate();
+            }
+        }
+
+        function calculate(){
+            const f=parseFloat(document.getElementById('flight').value)||0;
+            const h=parseFloat(document.getElementById('hotel').value)||0;
+            const n=parseFloat(document.getElementById('nights').value)||0;
+            const d=parseFloat(document.getElementById('daily').value)||0;
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+
+            let total=f+(h*n)+(d*n);
+            
+            document.getElementById('totalPrice').innerText=(isBN ? "টাকা " : "Rs ") + total.toLocaleString();
+            document.getElementById('breakdown').innerText= isBN ? n + " রাতের মোট হিসাব।" : "Est. total for " + n + " nights.";
+            document.getElementById('savingsText').innerText="";
+            return total;
+        }
+
+        function applyDiscount(val,name){
+            let base=calculate();
+            let saved=val<1?base*val:val;
+            let final=base-saved;
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+            
+            if(final<0)final=0;
+
+            let displayName = name;
+            if(isBN) {
+                if(name.includes('Seasonal')) displayName = "মৌসুমী (১০%)";
+                if(name.includes('Early')) displayName = "আর্লি বার্ড (২০%)";
+                if(name.includes('Loyalty')) displayName = "ভাউচার";
+            }
+
+            document.getElementById('totalPrice').innerText=(isBN ? "টাকা " : "Rs ") + final.toLocaleString();
+            document.getElementById('savingsText').innerText=(isBN ? "প্রয়োগ করা হয়েছে: " : "Applied: ") + displayName + (isBN ? " (সাশ্রয় টাকা " : " (Saved Rs ") + saved.toLocaleString() + ")";
+            
+            const card=document.getElementById('summaryCard');
+            card.style.transform="scale(1.05)";
+            setTimeout(()=>card.style.transform="scale(1)",300);
+        }
+    </script>
+</body>
+</html>

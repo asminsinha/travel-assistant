@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My First Travel Assistant Site - Interactive Home</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f0f0; color: #333; overflow-x: hidden; }
+        h1 { color: #FF0000; font-size: 38px; text-align: center; padding-top: 15px; margin-bottom: 10px; }
+        h2, h3 { color: #0000FF; font-weight: bold; text-align: center; margin-top: 30px; }
+        hr { border: 2px solid #ccc; margin: 20px 0; }
+        .nav-menu { list-style: none; padding: 0; text-align: center; background-color: #dddddd; padding-bottom: 10px; margin: 0; }
+        .nav-menu li { display: inline-block; margin: 0 8px; }
+        .nav-menu li a { text-decoration: none; color: #333; font-size: 14px; font-weight: 600; transition: color 0.3s; }
+        .nav-menu li a:hover, .nav-menu li a.active { color: #FF0000; }
+        .hero-banner { width: 100%; height: 350px; object-fit: cover; display: block; margin-bottom: 20px; border-bottom: 8px solid #0000FF; cursor: crosshair; transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 1s, border-color 1s; }
+        .hero-banner:hover { transform: scale(1.08); filter: brightness(1.1) contrast(1.1); border-color: #FF0000; }
+        .feature-container { width: 90%; margin: 0 auto; overflow: visible; padding: 20px 0; }
+        .feature-card { width: 28%; float: left; margin: 1.5%; padding: 15px; background-color: white; border: 2px solid #aaa; box-shadow: 6px 6px 10px rgba(0, 0, 0, 0.1); text-align: center; position: relative; z-index: 1; transition: transform 0.8s, box-shadow 0.8s, z-index 0s, border-color 0.8s; }
+        .feature-card:hover { box-shadow: 15px 15px 30px rgba(0,0,0,0.3); z-index: 10; border-color: #0000FF; }
+        .feature-card:nth-child(1):hover, .feature-card:nth-child(3):hover { transform: scale(1.15) rotate(-3deg); }
+        .feature-card:nth-child(2):hover { transform: scale(1.15) rotate(3deg); }
+        .feature-card img { width: 100%; height: auto; border-radius: 5px; transition: transform 1s, border-radius 1s; }
+        .feature-card:hover img { transform: scale(1.05); border-radius: 20px; }
+        .image-gallery { text-align: center; padding: 40px 0; }
+        .gallery-img { width: 320px; height: 200px; margin: 15px; border: 4px solid #B19CD9; object-fit: cover; cursor: pointer; position: relative; z-index: 1; transition: transform 1s, border 0.8s, box-shadow 1s, border-radius 1s, filter 0.5s; }
+        .gallery-img:hover { transform: scale(1.4) rotate(-3deg); border: 5px solid #0000FF; border-radius: 40px; box-shadow: 0px 20px 40px rgba(0,0,0,0.5); filter: saturate(1.5); z-index: 20; }
+        .form-section { width: 500px; margin: 40px auto; padding: 30px; background-color: #e8e8e8; border: 2px solid #999; text-align: left; box-shadow: 4px 4px 0px #0000FF; }
+        .form-section label { font-weight: bold; color: #0000FF; }
+        .form-section input, .form-section select { width: 100%; padding: 12px; margin: 10px 0 20px 0; border: 1px solid #555; font-size: 16px; }
+        .btn-recommend { background-color: rgb(0,0,120); border: none; border-radius: 8px; height: 70px; width: 100%; cursor: pointer; color: rgb(0,255,255); font-size: 22px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+        .btn-recommend:hover { height: 90px; background-color: rgb(255,0,0); color: white; font-size: 28px; box-shadow: 0px 10px 20px rgba(255,0,0,0.4); }
+        footer { background-color: #333; color: white; padding: 30px 0; text-align: center; margin-top: 50px; }
+        
+        .lang-bn { display: none; }
+        .lang-btn { 
+            position: fixed; top: 15px; right: 15px; 
+            background-color: #FF0000; color: white; border: 2px solid white; 
+            padding: 8px 15px; cursor: pointer; font-weight: bold; 
+            z-index: 9999; border-radius: 5px; box-shadow: 0px 4px 6px rgba(0,0,0,0.2); 
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+
+    <button class="lang-btn" onclick="toggleLanguage()">EN / বাংলা</button>
+
+    <header>
+        <h1>
+            <span class="lang-en">Travel Assistant Platform</span>
+            <span class="lang-bn">ভ্রমণ সহকারী প্ল্যাটফর্ম</span>
+        </h1>
+        <p style="text-align: center; font-style: italic; color: #555;">
+            <span class="lang-en">Your journey begins right here!</span>
+            <span class="lang-bn">আপনার যাত্রা এখান থেকেই শুরু!</span>
+        </p>
+    </header>
+    
+    <hr>
+
+    <ul class="nav-menu">
+        <li><a href="index.html" class="active" style="color: red;">1. <span class="lang-en">Home Page</span><span class="lang-bn">হোম পেজ</span></a></li>
+        <li><a href="planner.html">2. <span class="lang-en">Sign in</span><span class="lang-bn">সাইন ইন</span></a></li>
+        <li><a href="destination_list.html">3. <span class="lang-en">Destinations List</span><span class="lang-bn">গন্তব্য তালিকা</span></a></li>
+        <li><a href="budget.html">4. <span class="lang-en">Budget Calculator</span><span class="lang-bn">বাজেট ক্যালকুলেটর</span></a></li>
+        <li><a href="weather.html">5. <span class="lang-en">Weather Conditions</span><span class="lang-bn">আবহাওয়ার খবর</span></a></li>
+        <li><a href="local_env.html">6. <span class="lang-en">Local Environment</span><span class="lang-bn">স্থানীয় পরিবেশ</span></a></li>
+        <li><a href="culture.html">7. <span class="lang-en">Culture Guide</span><span class="lang-bn">সংস্কৃতি নির্দেশিকা</span></a></li>
+        <li><a href="gallery.html">8. <span class="lang-en">Photo Gallery</span><span class="lang-bn">ফটো গ্যালারি</span></a></li>
+        <li><a href="about.html">9. <span class="lang-en">About Us</span><span class="lang-bn">আমাদের সম্পর্কে</span></a></li>
+        <li><a href="contact.html">10. <span class="lang-en">Contact Us</span><span class="lang-bn">যোগাযোগ করুন</span></a></li>
+    </ul>
+
+    <hr>
+
+    <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGFpcnBsYW5lJTIwc3Vuc2V0fGVufDB8fDB8fHww"
+        alt="Travel Banner" class="hero-banner">
+
+    <h2>
+        <span class="lang-en">Why Choose Us?</span>
+        <span class="lang-bn">কেন আমাদের বেছে নেবেন?</span>
+    </h2>
+    
+    <div class="feature-container">
+        <div class="feature-card">
+            <h3><span class="lang-en">Smart Budgeting</span><span class="lang-bn">স্মার্ট বাজেট</span></h3>
+            <img src="https://images.pexels.com/photos/157519/pexels-photo-157519.jpeg" alt="Budget">
+            <p><span class="lang-en">Precise financial planning for every traveler.</span><span class="lang-bn">প্রতিটি ভ্রমণকারীর জন্য সঠিক পরিকল্পনা।</span></p>
+        </div>
+        <div class="feature-card">
+            <h3><span class="lang-en">Climate Expert</span><span class="lang-bn">আবহাওয়া বিশেষজ্ঞ</span></h3>
+            <img src="https://store.wasp3d.com/media/mf_webp/png/media/catalog/product/5/_/5_Days_Weather_1.webp" alt="Weather">
+            <p><span class="lang-en">Real-time data to find your perfect sunshine.</span><span class="lang-bn">নিখুঁত রোদ খুঁজে পেতে রিয়েল-টাইম তথ্য।</span></p>
+        </div>
+        <div class="feature-card">
+            <h3><span class="lang-en">Cultural Depth</span><span class="lang-bn">সাংস্কৃতিক গভীরতা</span></h3>
+            <img src="https://infashionbusiness.com/admin_assets/images/products/infashion-1731062039.jpg" alt="Culture">
+            <p><span class="lang-en">Authentic experiences off the beaten path.</span><span class="lang-bn">অচেনা পথে আসল অভিজ্ঞতার আনন্দ।</span></p>
+        </div>
+    </div>
+    
+    <div style="clear: both;"></div>
+
+    <hr>
+
+    <h2>
+        <span class="lang-en">Explore Our Destinations</span>
+        <span class="lang-bn">আমাদের গন্তব্যগুলি অন্বেষণ করুন</span>
+    </h2>
+    
+    <div class="image-gallery">
+        <img src="https://www.explore.com/img/gallery/take-a-trip-to-this-caribbean-island-for-a-picture-perfect-beach-vacation/aesthetic-beaches-1698178226.jpg" alt="Beach" class="gallery-img">
+        <img src="https://media.istockphoto.com/id/1358569473/photo/hiking-group-in-valley-of-umbalfaelle-on-grossvenediger-with-view-to-mountain-roetspitze-in.jpg?s=612x612&w=0&k=20&c=IWujsPeMj-d4pz_IGznudwDepLqYpHnodZ4Pvr5sqwE=" alt="Hiking" class="gallery-img">
+        <img src="https://media.cnn.com/api/v1/images/stellar/prod/150317123032-machu-picchu-tourists.jpg?q=w_1110,c_fill" alt="Ruins" class="gallery-img">
+        <img src="https://etimg.etb2bimg.com/photo/103739804.cms" alt="Desert" class="gallery-img">
+        <img src="https://thumbs.dreamstime.com/b/illumination-snowy-forest-winter-beautiful-snow-forest-night-winter-forest-snow-lighting-house-cold-outside-136638589.jpg" alt="Snow" class="gallery-img">
+    </div>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Travel Assistant. Designed for high-impact travel planning.</p>
+    </footer>
+
+    <script>
+        function toggleLanguage() {
+            const isEnglish = document.querySelector('.lang-bn').style.display !== 'inline';
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isEnglish ? 'none' : 'inline');
+            document.querySelectorAll('.lang-bn').forEach(el => el.style.display = isEnglish ? 'inline' : 'none');
+        }
+
+        function validateRecommendation() {
+            const budget = document.getElementById("budgetLimit");
+            const vibe = document.getElementById("travelVibe");
+            if (budget.value == "" || budget.value <= 0) {
+                alert("Please enter a valid budget greater than 0!");
+                budget.focus(); 
+                return false;
+            }
+            if (vibe.value == "") {
+                alert("Please choose a travel vibe!");
+                vibe.focus();
+                return false;
+            }
+            alert("Finding the perfect " + vibe.value + " trip for your Rs" + budget.value + " budget!");
+            return true;
+        }
+
+        function clearForm() {
+            document.getElementById("recommendationForm").reset();
+        }
+    </script>
+</body>
+</html>

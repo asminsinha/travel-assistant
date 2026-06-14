@@ -1,0 +1,52 @@
+/* --- Global Dark Mode Styles --- */
+body.dark-mode {
+    background-color: #1a1a1a !important;
+    color: #f0f0f0 !important;
+}
+
+/* Nav Menu Dark Mode */
+body.dark-mode .nav-menu { background-color: #2a2a2a !important; border-color: #444 !important; }
+body.dark-mode .nav-menu li a { color: #f0f0f0 !important; }
+
+/* Global Text Overrides */
+body.dark-mode h2, body.dark-mode h3 { color: #4da6ff !important; }
+body.dark-mode p.subtitle { color: #ccc !important; }
+
+/* Cards & Containers (Index page, etc.) */
+body.dark-mode .feature-card, 
+body.dark-mode .form-section { 
+    background-color: #2a2a2a !important; 
+    border-color: #444 !important; 
+    color: #fff !important; 
+}
+
+/* Forms (Planner, Budget pages, etc.) */
+body.dark-mode .form-side { background-color: #2a2a2a !important; color: #fff !important; }
+body.dark-mode .input-group label { color: #4da6ff !important; }
+body.dark-mode .input-group input, 
+body.dark-mode .input-group select { 
+    background-color: #333 !important; 
+    color: #fff !important; 
+    border-color: #555 !important; 
+}
+
+/* --- Shared Toggle Button Styling --- */
+.theme-btn { 
+    position: fixed; 
+    top: 15px; 
+    right: 140px; /* Adjust this to fit next to your EN/BN button */
+    background-color: #333; 
+    color: white; 
+    border: 2px solid white; 
+    padding: 6px 12px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    z-index: 99999; 
+    border-radius: 5px; 
+    box-shadow: 0px 4px 6px rgba(0,0,0,0.2); 
+    font-size: 14px;
+}
+body.dark-mode .theme-btn { background-color: #f0f0f0; color: #333; border-color: #333; }
+
+/* Adjust button placement slightly for subpages if they use smaller headers */
+header ~ .theme-btn { top: 15px; }

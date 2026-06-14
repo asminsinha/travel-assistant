@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My First Travel Assistant Site - Destinations List</title>
+    <style>
+        * {
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: white;
+            padding-bottom: 5px;
+        }
+
+        h1 {
+            color: #FF0000;
+            font-size: 38px;
+            text-align: center;
+            padding-top: 15px;
+            margin-bottom: 10px;
+        }
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            text-align: center;
+            background-color: #dddddd;
+            padding-bottom: 10px;
+            margin: 0;
+        }
+        .nav-menu li {
+            display: inline-block;
+            margin: 0 8px;
+        }
+        .nav-menu li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-menu li a:hover, .nav-menu li a.active {
+            color: #FF0000;
+        }
+
+        hr {
+            border: 2px solid #ccc;
+            margin: 20px 0;
+        }
+
+        .main-wrapper {
+            width: 90%;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        .category-heading {
+            background: #0000FF;
+            color: white;
+            display: block;
+            padding: 15px;
+            font-size: 26px;
+            font-weight: bold;
+            text-align: left;
+            margin: 50px 0 30px 0;
+            box-shadow: 6px 6px 0px #FF0000;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .destination-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .destination-item {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border: 2px solid #aaa;
+            padding: 20px;
+            box-shadow: 6px 6px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.6s, border-color 0.6s;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .destination-item:hover {
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.2);
+            border-color: #0000FF;
+            z-index: 5;
+        }
+
+        .destination-item:nth-child(odd):hover { transform: scale(1.03) rotate(-1deg); }
+        .destination-item:nth-child(even):hover { transform: scale(1.03) rotate(1deg); }
+
+        .img-container {
+            width: 250px;
+            height: 160px;
+            overflow: hidden;
+            border: 4px solid #8A2BE2;
+            flex-shrink: 0;
+            margin-right: 25px;
+            transition: border-radius 0.8s, border-color 0.6s, border-style 0.6s;
+        }
+
+        .destination-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .destination-item:hover .img-container {
+            border-radius: 25px;
+            border-color: #0000FF;
+            border-style: solid;
+        }
+
+        .destination-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .destination-info {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .destination-info h4 {
+            color: #0000FF;
+            margin: 0 0 10px 0;
+            font-size: 22px;
+            transition: color 0.3s;
+        }
+
+        .destination-item:hover h4 {
+            color: #FF0000;
+        }
+
+        .destination-info p {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .tags {
+            font-size: 11px;
+            color: #fff;
+            background: #333;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 700px) {
+            .destination-item { flex-direction: column; text-align: center; }
+            .img-container { margin-right: 0; margin-bottom: 15px; width: 100%; }
+            .destination-info { text-align: center; }
+        }
+
+        /* Language Toggle Classes */
+        .lang-bn { display: none; }
+        .lang-btn { 
+            position: fixed; top: 15px; right: 15px; 
+            background-color: #FF0000; color: white; border: 2px solid white; 
+            padding: 8px 15px; cursor: pointer; font-weight: bold; 
+            z-index: 9999; border-radius: 5px; box-shadow: 0px 4px 6px rgba(0,0,0,0.2); 
+        }
+
+        /* --- NEW FEATURE: MINI MAP OVERLAY STYLING --- */
+        .mini-map-container {
+            position: fixed;
+            bottom: 20px;
+            right: -350px; /* Hidden offscreen initially */
+            width: 320px;
+            height: 240px;
+            background: white;
+            border: 3px solid #0000FF;
+            box-shadow: 0px 8px 24px rgba(0,0,0,0.3);
+            border-radius: 8px;
+            z-index: 10000;
+            overflow: hidden;
+            transition: right 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        .mini-map-container.active {
+            right: 20px; /* Animates into view */
+        }
+
+        .mini-map-header {
+            background: #0000FF;
+            color: white;
+            padding: 5px 10px;
+            font-size: 13px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mini-map-close {
+            background: #FF0000;
+            color: white;
+            border: 1px solid white;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+        }
+
+        .mini-map-close:hover {
+            background: white;
+            color: #FF0000;
+        }
+
+        .mini-map-container iframe {
+            width: 100%;
+            height: calc(100% - 28px);
+            border: none;
+        }
+
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+
+    <button class="lang-btn" onclick="toggleLanguage()">EN / বাংলা</button>
+
+    <header>
+        <h1>
+            <span class="lang-en">Global Destinations List</span>
+            <span class="lang-bn">বিশ্বব্যাপী গন্তব্য তালিকা</span>
+        </h1>
+        <p style="text-align: center; font-style: italic; color: #555;">
+            <span class="lang-en">All 24 amazing places curated for your journey!</span>
+            <span class="lang-bn">আপনার ভ্রমণের জন্য নির্বাচিত ২৪টি চমৎকার স্থান!</span>
+        </p>
+    </header>
+
+    <hr>
+
+    <ul class="nav-menu">
+        <li><a href="index.html"><span class="lang-en">1. Home Page</span><span class="lang-bn">১. হোম পেজ</span></a></li>
+        <li><a href="planner.html"><span class="lang-en">2. Sign in</span><span class="lang-bn">২. সাইন ইন</span></a></li>
+        <li><a href="destination_list.html" class="active" style="color: red;"><span class="lang-en">3. Destinations List</span><span class="lang-bn">৩. গন্তব্য তালিকা</span></a></li>
+        <li><a href="budget.html"><span class="lang-en">4. Budget Calculator</span><span class="lang-bn">৪. বাজেট ক্যালকুলেটর</span></a></li>
+        <li><a href="weather.html"><span class="lang-en">5. Weather Conditions</span><span class="lang-bn">৫. আবহাওয়ার খবর</span></a></li>
+        <li><a href="local_env.html"><span class="lang-en">6. Local Environment</span><span class="lang-bn">৬. স্থানীয় পরিবেশ</span></a></li>
+        <li><a href="culture.html"><span class="lang-en">7. Culture Guide</span><span class="lang-bn">৭. সংস্কৃতি নির্দেশিকা</span></a></li>
+        <li><a href="gallery.html"><span class="lang-en">8. Photo Gallery</span><span class="lang-bn">৮. ফটো গ্যালারি</span></a></li>
+        <li><a href="about.html"><span class="lang-en">9. About Us</span><span class="lang-bn">৯. আমাদের সম্পর্কে</span></a></li>
+        <li><a href="contact.html"><span class="lang-en">10. Contact Us</span><span class="lang-bn">১০. যোগাযোগ করুন</span></a></li>
+    </ul>
+
+    <hr>
+
+<div class="main-wrapper">
+        
+        <div class="category-heading">
+            <span class="lang-en">1. Culture & History</span>
+            <span class="lang-bn">১. সংস্কৃতি ও ইতিহাস</span>
+        </div>
+        <div class="destination-list">
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=31.1200,29.9600,31.1500,29.9900&amp;layer=mapnik&amp;marker=29.9792,31.1342">
+                <div class="img-container"><img src="https://images.squarespace-cdn.com/content/v1/5ab577a645776e9177108f75/d86481f0-34a1-494a-8ad3-4f1a1dfcf2e5/Great-Pyramid-ROST.png" alt="Egypt"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Egypt (Cairo/Luxor)</span><span class="lang-bn">মিশর (কায়রো/লাক্সর)</span></h4>
+                    <p><span class="lang-en">See the Pyramids and ancient temples! Great history, requires specific budget planning.</span><span class="lang-bn">পিরামিড এবং প্রাচীন মন্দির দেখুন! বিশাল ইতিহাস, নির্দিষ্ট বাজেট পরিকল্পনা প্রয়োজন।</span></p>
+                    <span class="tags">Culture, History, Hot Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=78.0300,27.1600,78.0600,27.1900&amp;layer=mapnik&amp;marker=27.1751,78.0421">
+                <div class="img-container"><img src="https://media.istockphoto.com/id/1208049833/photo/amazing-view-on-the-taj-mahal-in-sunset-light-with-reflection-in-water-the-taj-mahal-is-an.jpg?s=612x612&w=0&k=20&c=rNo7Q1k7SSaH6T09HShS57X9dw2QkuRBcnP2dNxAGIE=" alt="Taj Mahal"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Agra, India (Taj Mahal)</span><span class="lang-bn">আগ্রা, ভারত (তাজমহল)</span></h4>
+                    <p><span class="lang-en">The iconic monument of love. Essential culture trip in North India.</span><span class="lang-bn">ভালোবাসার আইকনিক স্মৃতিস্তম্ভ। উত্তর ভারতে একটি আবশ্যক সাংস্কৃতিক ভ্রমণ।</span></p>
+                    <span class="tags">Culture, Budget, Hot Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=12.4800,41.8800,12.5100,41.9000&amp;layer=mapnik&amp;marker=41.8902,12.4922">
+                <div class="img-container"><img src="https://media.istockphoto.com/id/1404400875/photo/rome-italy-at-the-ancient-colosseum-amphitheater.jpg?s=612x612&w=0&k=20&c=n9qM0K2y7S6P3-Aqjc8pD4xljSXHhnkuCxo_qTRZPH0=" alt="Rome"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Rome, Italy</span><span class="lang-bn">রোম, ইতালি</span></h4>
+                    <p><span class="lang-en">Ancient Roman history and beautiful architecture. Famous tourist spot.</span><span class="lang-bn">প্রাচীন রোমান ইতিহাস এবং সুন্দর স্থাপত্য। বিখ্যাত পর্যটন স্থান।</span></p>
+                    <span class="tags">Culture, Mild Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=135.7700,35.0200,135.8000,35.0400&amp;layer=mapnik&amp;marker=35.0311,135.7811">
+                <div class="img-container"><img src="https://enjoy-kyoto.net/wp/wp-content/uploads/2024/01/27112992_m-1-1024x768.jpg" alt="Kyoto"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Kyoto, Japan</span><span class="lang-bn">কিয়োটো, জাপান</span></h4>
+                    <p><span class="lang-en">Traditional temples, bamboo forests, and unique Japanese culture.</span><span class="lang-bn">ঐতিহ্যবাহী মন্দির, বাঁশের বন এবং অনন্য জাপানি সংস্কৃতি।</span></p>
+                    <span class="tags">Culture, High Budget, Mild Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=88.3300,22.5300,88.3600,22.5600&amp;layer=mapnik&amp;marker=22.5448,88.3426">
+                <div class="img-container"><img src="https://thumbs.dreamstime.com/b/golden-hour-embrace-minimalist-perspective-victoria-memorial-sunrisesunset-kolkata-india-striking-witness-362942222.jpg" alt="Kolkata"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Kolkata, India</span><span class="lang-bn">কলকাতা, ভারত</span></h4>
+                    <p><span class="lang-en">City of Joy! Known for its intellectual history, architecture, and street food.</span><span class="lang-bn">সিটি অফ জয়! এর বুদ্ধিবৃত্তিক ইতিহাস, স্থাপত্য এবং রাস্তার খাবারের জন্য পরিচিত।</span></p>
+                    <span class="tags">Budget, Culture, Hot Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=23.7100,37.9600,23.7400,37.9900&amp;layer=mapnik&amp;marker=37.9715,23.7257">
+                <div class="img-container"><img src="https://cdn.britannica.com/66/102266-050-FBDEFCA1/acropolis-city-state-Greece-Athens.jpg" alt="Athens"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Athens, Greece</span><span class="lang-bn">এথেন্স, গ্রীস</span></h4>
+                    <p><span class="lang-en">Cradle of Western civilization. Amazing historic sites everywhere you look!</span><span class="lang-bn">পাশ্চাত্য সভ্যতার দোলনা। আপনি যেখানেই তাকান চমৎকার ঐতিহাসিক স্থান!</span></p>
+                    <span class="tags">Culture, Mid Budget, Sunny Weather</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-heading">
+            <span class="lang-en">2. Adventure & Mountains</span>
+            <span class="lang-bn">২. অ্যাডভেঞ্চার ও পাহাড়</span>
+        </div>
+        <div class="destination-list">
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=86.9100,27.9700,86.9400,28.0000&amp;layer=mapnik&amp;marker=27.9881,86.9250">
+                <div class="img-container"><img src="https://plus.unsplash.com/premium_photo-1692386759833-3acf660742ad?fm=jpg&q=60&w=3000" alt="Nepal"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Nepal (Himalayas)</span><span class="lang-bn">নেপাল (হিমালয়)</span></h4>
+                    <p><span class="lang-en">The ultimate adventure trip for trekking and mountain views.</span><span class="lang-bn">ট্রেকিং এবং পাহাড়ের দৃশ্যের জন্য সেরা অ্যাডভেঞ্চার ট্রিপ।</span></p>
+                    <span class="tags">Adventure, Budget, Cold Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=88.2500,27.0200,88.2800,27.0500&amp;layer=mapnik&amp;marker=27.0360,88.2627">
+                <div class="img-container"><img src="https://www.shutterstock.com/image-photo/monsoon-clouds-passing-over-himalayan-600nw-2475772857.jpg" alt="Darjeeling"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Darjeeling, India</span><span class="lang-bn">দার্জিলিং, ভারত</span></h4>
+                    <p><span class="lang-en">Famous for tea gardens, mountain views, and the toy train ride.</span><span class="lang-bn">চা বাগান, পাহাড়ের দৃশ্য এবং টয় ট্রেন রাইডের জন্য বিখ্যাত।</span></p>
+                    <span class="tags">Adventure, Budget, Cold Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=7.9400,46.5600,7.9700,46.5900&amp;layer=mapnik&amp;marker=46.5775,7.9622">
+                <div class="img-container"><img src="https://media.istockphoto.com/id/1370346385/photo/amazing-mountain-ridge-view-from-the-mannlichen-station-grindelwald-switzerland.jpg?s=612x612&w=0&k=20&c=GUD6Lf3JeHR_u-2lxlyr665iig91ZsMJOqgAJR6WNn8=" alt="Swiss Alps"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Swiss Alps, Switzerland</span><span class="lang-bn">সুইস আল্পস, সুইজারল্যান্ড</span></h4>
+                    <p><span class="lang-en">Skiing, hiking, and stunning scenery. Very high-end trip.</span><span class="lang-bn">স্কিইং, হাইকিং এবং অত্যাশ্চর্য দৃশ্য। অত্যন্ত বিলাসবহুল ভ্রমণ।</span></p>
+                    <span class="tags">Adventure, High Budget, Cold Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=77.5600,34.1500,77.5900,34.1800&amp;layer=mapnik&amp;marker=34.1642,77.5773">
+                <div class="img-container"><img src="https://media.istockphoto.com/id/1218830644/photo/beautiful-lake.jpg?s=612x612&w=0&k=20&c=r5or5KmtrZE5P93cDPG2FzxWQxhZA0qeTInoXJ7qXxA=" alt="Ladakh"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Leh-Ladakh, India</span><span class="lang-bn">লেহ-লাদাখ, ভারত</span></h4>
+                    <p><span class="lang-en">Motorcycle trips and high-altitude desert landscapes. Requires planning!</span><span class="lang-bn">মোটরসাইকেল ট্রিপ এবং উচ্চ-উচ্চতার মরুভূমি ল্যান্ডস্কেপ। পরিকল্পনা প্রয়োজন!</span></p>
+                    <span class="tags">Adventure, Cold Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=168.6400,-45.0400,168.6700,-45.0100&amp;layer=mapnik&amp;marker=-45.0312,168.6626">
+                <div class="img-container"><img src="https://imgcld.yatra.com/ytimages/image/upload/v1396176924/International%20Holidays/New%20Zealand/Queenstown/shutterstock_85992103.jpg" alt="New Zealand"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">New Zealand (South Island)</span><span class="lang-bn">নিউজিল্যান্ড (সাউথ আইল্যান্ড)</span></h4>
+                    <p><span class="lang-en">Extreme adventure sports, fjords, and beautiful nature reserves.</span><span class="lang-bn">চরম অ্যাডভেঞ্চার স্পোর্টস, ফjordস এবং সুন্দর প্রকৃতি সংরক্ষণ।</span></p>
+                    <span class="tags">Adventure, High Budget, Mild Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=-115.5800,51.1600,-115.5500,51.1900&amp;layer=mapnik&amp;marker=51.1784,-115.5708">
+                <div class="img-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0NidS7pLOfO2Z6A633iVf8Y8i5Wf4a_w_uA&s" alt="Banff"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Banff, Canada</span><span class="lang-bn">ব্যানফ, কানাডা</span></h4>
+                    <p><span class="lang-en">Turquoise lakes and rugged Rocky Mountains. Unbeatable landscapes.</span><span class="lang-bn">ফিরোজা হ্রদ এবং পাথুরে রکی পর্বতমালা। অতুলনীয় ল্যান্ডস্কেপ।</span></p>
+                    <span class="tags">Adventure, High Budget, Cold Weather</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-heading">
+            <span class="lang-en">3. Beach & Relaxation</span>
+            <span class="lang-bn">৩. সমুদ্র সৈকত ও বিশ্রাম</span>
+        </div>
+        <div class="destination-list">
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=73.4900,4.1600,73.5200,4.1900&amp;layer=mapnik&amp;marker=4.1755,73.5093">
+                <div class="img-container"><img src="https://assets.traveltriangle.com/blog/wp-content/uploads/2015/08/Zitahli-Kuda%E2%80%99s-Aqua-Villa-in-Maldives.jpg" alt="Maldives"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Maldives</span><span class="lang-bn">মালদ্বীপ</span></h4>
+                    <p><span class="lang-en">Luxury resorts and overwater bungalows. Pure, high-end relaxation.</span><span class="lang-bn">বিলাসবহুল রিসোর্ট এবং ওভারওয়াটার বাংলো। সেরা বিশ্রামের জায়গা।</span></p>
+                    <span class="tags">Relaxation, High Budget, Sunny Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=73.7900,15.5300,73.8200,15.5600&amp;layer=mapnik&amp;marker=15.5456,73.8112">
+                <div class="img-container"><img src="https://media.istockphoto.com/id/535168027/photo/india-goa-palolem-beach.jpg?s=612x612&w=0&k=20&c=iGV1Ue0Efj87dQirWnUpZVG1dNobUjfVvMGdKHTJ7Qg=" alt="Goa"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Goa, India</span><span class="lang-bn">গোয়া, ভারত</span></h4>
+                    <p><span class="lang-en">Beaches, nightlife, and unique culture. Great balance of budget and fun.</span><span class="lang-bn">সৈকত, নাইটলাইফ এবং অনন্য সংস্কৃতি। বাজেট এবং মজার দারুণ সমন্বয়।</span></p>
+                    <span class="tags">Relaxation, Budget, Sunny Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=98.3700,7.8700,98.4000,7.9000&amp;layer=mapnik&amp;marker=7.8804,98.3923">
+                <div class="img-container"><img src="https://s3-cdn.designerjourneys.com/blog/wp-content/uploads/2021/12/16101210/shawnanggg-dd_hrEMsF2o-unsplash-scaled.jpg" alt="Phuket"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Phuket, Thailand</span><span class="lang-bn">ফুকেট, থাইল্যান্ড</span></h4>
+                    <p><span class="lang-en">Famous beaches and island hopping. Excellent for a mid-range budget.</span><span class="lang-bn">বিখ্যাত সৈকত এবং দ্বীপ ভ্রমণ। মাঝারি বাজেটের জন্য চমৎকার।</span></p>
+                    <span class="tags">Relaxation, Mid Budget, Sunny Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=76.3100,9.4800,76.3400,9.5100&amp;layer=mapnik&amp;marker=9.4981,76.3388">
+                <div class="img-container"><img src="https://media.istockphoto.com/id/177447843/photo/house-boat-in-backwaters.jpg?s=612x612&w=0&k=20&c=9RnNr22SKJiNKuOukgfo82TtSgvSLMIZALXNf4m_VPM=" alt="Kerala"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Kerala, India (Backwaters)</span><span class="lang-bn">কেরল, ভারত (ব্যাকওয়াটার্স)</span></h4>
+                    <p><span class="lang-en">Houseboat cruising and serene landscapes. Unique tropical relaxation.</span><span class="lang-bn">হাউসবোট ক্রুজিং এবং নির্মল ল্যান্ডস্কেপ। অনন্য গ্রীষ্মমন্ডলীয় বিশ্রাম।</span></p>
+                    <span class="tags">Relaxation, Budget, Mild Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=-157.8400,21.2900,-157.8100,21.3200&amp;layer=mapnik&amp;marker=21.3069,-157.8583">
+                <div class="img-container"><img src="https://i.natgeofe.com/k/f576c284-661a-4046-ba51-fa95699e1a8b/hawaii-beach_16x9.png?w=1200" alt="Hawaii"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Hawaii, USA</span><span class="lang-bn">হাওয়াই, মার্কিন যুক্তরাষ্ট্র</span></h4>
+                    <p><span class="lang-en">Volcanos, surfing, and beautiful American beaches. Expensive destination.</span><span class="lang-bn">আগ্নেয়গিরি, সার্ফিং এবং সুন্দর আমেরিকান সৈকত। ব্যয়বহুল গন্তব্য।</span></p>
+                    <span class="tags">Relaxation, High Budget, Adventure</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=115.1500,-8.4200,115.1800,-8.3900&amp;layer=mapnik&amp;marker=-8.4095,115.1889">
+                <div class="img-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6f8k3G_n0r0_n7Z_6yO_R_J5P_n7y_6yO_R_J5P_n7y" alt="Bali"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Bali, Indonesia</span><span class="lang-bn">বালি, ইন্দোনেশিয়া</span></h4>
+                    <p><span class="lang-en">Tropical paradise with spiritual temples and surf-ready waves.</span><span class="lang-bn">আধ্যাত্মিক মন্দির এবং সার্ফ-প্রস্তুত তরঙ্গ সহ গ্রীষ্মমন্ডলীয় স্বর্গ।</span></p>
+                    <span class="tags">Relaxation, Mid Budget, Culture</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-heading">
+            <span class="lang-en">4. City & Urban Exploration</span>
+            <span class="lang-bn">৪. শহর ও নগর ভ্রমণ</span>
+        </div>
+        <div class="destination-list">
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=-74.0200,40.7000,-73.9900,40.7300&amp;layer=mapnik&amp;marker=40.7128,-74.0060">
+                <div class="img-container"><img src="https://media.istockphoto.com/id/521714583/photo/new-york-city-midtown-with-empire-state-building-at-sunset.jpg?s=612x612&w=0&k=20&c=paLoZfZnaZSfaBK_DxLls_Ii0hD3r2PBKSlS6M1QxVU=" alt="NYC"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">New York City, USA</span><span class="lang-bn">নিউ ইয়র্ক সিটি, মার্কিন যুক্তরাষ্ট্র</span></h4>
+                    <p><span class="lang-en">Iconic city life, museums, and endless entertainment. Expensive stay.</span><span class="lang-bn">আইকনিক শহরের জীবন, জাদুঘর এবং অফুরন্ত বিনোদন। ব্যয়বহুল অবস্থান।</span></p>
+                    <span class="tags">Culture, High Budget, Varies Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=72.8100,18.9500,72.8400,18.9800&amp;layer=mapnik&amp;marker=18.9750,72.8258">
+                <div class="img-container"><img src="https://images.pexels.com/photos/18048286/pexels-photo-18048286/free-photo-of-cityscape-of-mumbai-at-night.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Mumbai"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Mumbai, India</span><span class="lang-bn">মুম্বাই, ভারত</span></h4>
+                    <p><span class="lang-en">Financial capital, Bollywood, and busy street markets. High energy!</span><span class="lang-bn">আর্থিক রাজধানী, বলিউড এবং ব্যস্ত রাস্তার বাজার। উচ্চ শক্তি!</span></p>
+                    <span class="tags">Culture, Budget, Hot Weather</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=139.6800,35.6700,139.7100,35.7000&amp;layer=mapnik&amp;marker=35.6762,139.6503">
+                <div class="img-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_j3_L_L_L_L_L_L_L_L_L_L_L_L_L_L_L_L" alt="Tokyo"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Tokyo, Japan</span><span class="lang-bn">টোকিও, জাপান</span></h4>
+                    <p><span class="lang-en">Neon lights, advanced tech, and incredible food. Future city vibes.</span><span class="lang-bn">নিয়ন আলো, উন্নত প্রযুক্তি এবং অবিশ্বাস্য খাবার। ফিউচার সিটি ভাইবস।</span></p>
+                    <span class="tags">City, High Budget, Culture</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=2.3400,48.8400,2.3700,48.8700&amp;layer=mapnik&amp;marker=48.8566,2.3522">
+                <div class="img-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6f8k3G_n0r0_n7Z_6yO_R_J5P_n7y_6yO_R_J5P_n7y" alt="Paris"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Paris, France</span><span class="lang-bn">প্যারিস, ফ্রান্স</span></h4>
+                    <p><span class="lang-en">The city of light. Museums, fashion, and the Eiffel Tower.</span><span class="lang-bn">আলোর শহর। জাদুঘর, ফ্যাশন এবং আইফেল টাওয়ার।</span></p>
+                    <span class="tags">Culture, High Budget, City</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=-0.1400,51.4900,-0.1100,51.5200&amp;layer=mapnik&amp;marker=51.5074,-0.1278">
+                <div class="img-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0NidS7pLOfO2Z6A633iVf8Y8i5Wf4a_w_uA&s" alt="London"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">London, UK</span><span class="lang-bn">লন্ডন, যুক্তরাজ্য</span></h4>
+                    <p><span class="lang-en">Historic landmarks, the Thames, and world-class shopping.</span><span class="lang-bn">ঐতিহাসিক ল্যান্ডমার্ক, থেমস এবং বিশ্বমানের কেনাকাটা।</span></p>
+                    <span class="tags">Culture, High Budget, City</span>
+                </div>
+            </div>
+            <div class="destination-item" data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=55.2500,25.1900,55.2800,25.2200&amp;layer=mapnik&amp;marker=25.2048,55.2708">
+                <div class="img-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_j3_L_L_L_L_L_L_L_L_L_L_L_L_L_L_L_L" alt="Dubai"></div>
+                <div class="destination-info">
+                    <h4><span class="lang-en">Dubai, UAE</span><span class="lang-bn">দুবাই, সংযুক্ত আরব আমিরাত</span></h4>
+                    <p><span class="lang-en">Modern architecture, luxury malls, and desert safaris.</span><span class="lang-bn">আধুনিক স্থাপত্য, বিলাসবহুল মল এবং মরুভূমি সাফারি।</span></p>
+                    <span class="tags">Luxury, High Budget, City</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div id="miniMapOverlay" class="mini-map-container">
+        <div class="mini-map-header">
+            <span id="miniMapTitle">Location Map</span>
+            <button class="mini-map-close" onclick="closeMiniMap(event)">X</button>
+        </div>
+        <iframe id="miniMapFrame" src=""></iframe>
+    </div>
+    <footer>
+        <p>&copy; 2026 Travel Assistant. Designed for high-impact travel planning.</p>
+        <p style="font-size: 11px; opacity: 0.7;">Project by Asmin Sinha. All 24 destinations listed.</p>
+    </footer>
+
+    <script>
+        function toggleLanguage() {
+            const isEnglishVisible = document.querySelector('.lang-en').style.display !== 'none';
+            
+            document.querySelectorAll('.lang-en').forEach(el => {
+                el.style.display = isEnglishVisible ? 'none' : 'inline';
+            });
+            document.querySelectorAll('.lang-bn').forEach(el => {
+                el.style.display = isEnglishVisible ? 'inline' : 'none';
+            });
+            updateMapTitleLang(isEnglishVisible);
+        }
+        const mapOverlay = document.getElementById('miniMapOverlay');
+        const mapFrame = document.getElementById('miniMapFrame');
+
+        // Loop through cards and mount click handlers
+        document.querySelectorAll('.destination-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const mapUrl = this.getAttribute('data-map-src');
+                if (mapUrl) {
+                    mapFrame.src = mapUrl;
+                    mapOverlay.classList.add('active');
+                    
+                    // Grab current active language context to set map title header properly
+                    const isEnglish = document.querySelector('.lang-bn').style.display !== 'inline';
+                    updateMapTitleLang(!isEnglish);
+                }
+            });
+        });
+
+        function closeMiniMap(event) {
+            event.stopPropagation(); // Stops parent container triggers from capturing execution context
+            mapOverlay.classList.remove('active');
+            setTimeout(() => { mapFrame.src = ""; }, 500); // Unloads frame asset on transition delay
+        }
+
+        function updateMapTitleLang(isEnglishVisible) {
+            const mapTitle = document.getElementById('miniMapTitle');
+            if (isEnglishVisible) {
+                mapTitle.textContent = "অবস্থান মানচিত্র";
+            } else {
+                mapTitle.textContent = "Location Map";
+            }
+        }
+    </script>
+</body>
+</html>

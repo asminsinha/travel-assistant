@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Weather Filter - Travel Assistant</title>
+    <style>
+        :root {--brand-red: #FF0000;--brand-blue: #0000FF;--bg-gray: #f0f0f0;--nav-bg: #dddddd;--card-bg: #ffffff;--text-dark: #333;--transition-speed: 0.3s;}
+        * {box-sizing: border-box;transition: all var(--transition-speed) ease;}
+        body {font-family: Arial,sans-serif;margin: 0;padding: 0;background-color: var(--bg-gray);color: var(--text-dark);}
+        header {text-align: center;padding: 20px 0;}
+        h1 {color: var(--brand-red);font-size: 38px;margin: 0;}
+        h2,h3 {color: var(--brand-blue);font-weight: bold;text-align: center;}
+        hr {border: 2px solid #ccc;margin: 20px 0;}
+        .nav-menu {list-style: none;padding: 10px 0;margin: 0;text-align: center;background-color: var(--nav-bg);}
+        .nav-menu li {display: inline-block;margin: 0 8px;}
+        .nav-menu li a {text-decoration: none;color: #333;font-size: 14px;font-weight: 600;}
+        .nav-menu li a:hover {color: var(--brand-red);}
+        .content-container {width: 85%;margin: 20px auto;padding: 20px;background-color: white;border: 1px solid #ccc;box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+        .weather-form-section {width: 100%;max-width: 700px;margin: 20px auto;padding: 25px;background-color: #f9f9f9;border: 1px solid #999;text-align: center;border-radius: 8px;}
+        .weather-form-section select {width: 80%;padding: 12px;margin: 15px 0;border: 1px solid #555;font-size: 16px;cursor: pointer;}
+        .weather-form-section button {width: 80%;padding: 12px;background-color: var(--brand-blue);color: white;border: none;font-weight: bold;cursor: pointer;font-size: 16px;border-radius: 4px;}
+        .weather-form-section button:hover {background-color: #0000CC;transform: scale(1.02);}
+        #destination-results {margin-top: 30px;}
+        .destination-card {background-color: #fff;border: 1px solid #aaa;margin-bottom: 30px;padding: 20px;box-shadow: 0 4px 6px rgba(0,0,0,0.1);border-left: 10px solid var(--brand-red);position: relative;}
+        .destination-card:hover {transform: translateY(-5px);box-shadow: 0 8px 15px rgba(0,0,0,0.2);}
+        .destination-card h4 {color: var(--brand-blue);margin: 0 0 15px 0;font-size: 24px;text-transform: uppercase;}
+        .image-gallery {display: flex;justify-content: space-between;gap: 10px;margin: 20px 0;}
+        .img-wrapper {flex: 1;height: 180px;overflow: hidden;border: 2px solid #ddd;}
+        .img-wrapper img {width: 100%;height: 100%;object-fit: cover;cursor: pointer;}
+        .img-wrapper:hover img {transform: scale(1.1);}
+        .destination-card p {line-height: 1.7;text-align: justify;color: #444;}
+        .search-history {font-size: 13px;color: #666;margin-top: 10px;font-style: italic;}
+        footer {text-align: center;padding: 30px 0;font-size: 12px;color: #666;}
+
+        /* Language Toggle Button */
+        .lang-bn { display: none; }
+        .lang-btn { 
+            position: fixed; top: 15px; right: 20px; 
+            background-color: #FF0000; color: white; border: 2px solid white; 
+            padding: 5px 12px; cursor: pointer; font-weight: bold; 
+            z-index: 1000; border-radius: 4px;
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <button class="lang-btn" onclick="toggleLanguage()">EN / বাংলা</button>
+
+    <header>
+        <h1>
+            <span class="lang-en">Weather Conditions Filter</span>
+            <span class="lang-bn">আবহাওয়ার পরিস্থিতি ফিল্টার</span>
+        </h1>
+        <p style="font-style: italic;">
+            <span class="lang-en">Matches your mood to the perfect climate!</span>
+            <span class="lang-bn">আপনার মেজাজের সাথে নিখুঁত জলবায়ুর মিল খুঁজুন!</span>
+        </p>
+    </header>
+    <hr>
+    <ul class="nav-menu">
+        <li><a href="index.html"><span class="lang-en">1. Home Page</span><span class="lang-bn">১. হোম পেজ</span></a></li>
+        <li><a href="planner.html"><span class="lang-en">2. Sign in</span><span class="lang-bn">২. সাইন ইন</span></a></li>
+        <li><a href="destination_list.html"><span class="lang-en">3. Destinations List</span><span class="lang-bn">৩. গন্তব্য তালিকা</span></a></li>
+        <li><a href="budget.html"><span class="lang-en">4. Budget Calculator</span><span class="lang-bn">৪. বাজেট ক্যালকুলেটর</span></a></li>
+        <li><a href="weather.html" style="color: var(--brand-red);"><span class="lang-en">5. Weather Conditions</span><span class="lang-bn">৫. আবহাওয়ার খবর</span></a></li>
+        <li><a href="local_env.html"><span class="lang-en">6. Local Environment</span><span class="lang-bn">৬. স্থানীয় পরিবেশ</span></a></li>
+        <li><a href="culture.html"><span class="lang-en">7. Culture Guide</span><span class="lang-bn">৭. সংস্কৃতি নির্দেশিকা</span></a></li>
+        <li><a href="gallery.html"><span class="lang-en">8. Photo Gallery</span><span class="lang-bn">৮. ফটো গ্যালারি</span></a></li>
+        <li><a href="about.html"><span class="lang-en">9. About Us</span><span class="lang-bn">৯. আমাদের সম্পর্কে</span></a></li>
+        <li><a href="contact.html"><span class="lang-en">10. Contact Us</span><span class="lang-bn">১০. যোগাযোগ করুন</span></a></li>
+    </ul>
+    <hr>
+    <div class="content-container">
+        <h2 id="results-heading">
+            <span class="lang-en">Select Your Ideal Climate</span>
+            <span class="lang-bn">আপনার আদর্শ জলবায়ু নির্বাচন করুন</span>
+        </h2>
+        <div class="weather-form-section">
+            <form id="weather-form">
+                <label for="weather-select">
+                    <span class="lang-en">Choose your favorite weather for travel:</span>
+                    <span class="lang-bn">ভ্রমণের জন্য আপনার প্রিয় আবহাওয়া বেছে নিন:</span>
+                </label>
+                <select id="weather-select">
+                    <option value="sunny">Sunny & Warm (Beaches & Tropics)</option>
+                    <option value="mild">Mild & Pleasant (Spring & Autumn Cities)</option>
+                    <option value="cool">Cool & Crisp (Hiking & Mountains)</option>
+                    <option value="snowy">Cold & Snowy (Winter & Skiing)</option>
+                </select>
+                <button type="submit" id="filter-btn">
+                    <span class="lang-en">Filter Destinations</span>
+                    <span class="lang-bn">গন্তব্য ফিল্টার করুন</span>
+                </button>
+            </form>
+            <div id="history-log" class="search-history"></div>
+        </div>
+        <hr>
+        <div id="destination-results">
+            <div class="destination-card" style="border-left-color: #0000FF; text-align: center;">
+                <p>
+                    <span class="lang-en">Please choose a climate above to see all curated recommendations.</span>
+                    <span class="lang-bn">কিউরেটেড সুপারিশগুলি দেখতে উপরে একটি জলবায়ু বেছে নিন।</span>
+                </p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 Travel Assistant. Project by AI/ML Student. All rights reserved.</p>
+    </footer>
+    <script>
+        let searchHistory=[];
+
+        function toggleLanguage() {
+            const isEnglish = document.querySelector('.lang-bn').style.display !== 'inline';
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isEnglish ? 'none' : 'inline');
+            document.querySelectorAll('.lang-bn').forEach(el => el.style.display = isEnglish ? 'inline' : 'none');
+            
+            // Re-render current results in new language if they exist
+            const currentVal = document.getElementById('weather-select').value;
+            if(searchHistory.length > 0) {
+                document.getElementById('weather-form').dispatchEvent(new Event('submit'));
+            }
+        }
+        function createDestinationCard(titleEN, titleBN, descEN, descBN, img1, img2, img3){
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+            return `<div class="destination-card">
+                <h4>${isBN ? titleBN : titleEN}</h4>
+                <div class="image-gallery">
+                    <div class="img-wrapper"><img src="${img1}" alt="${titleEN}"></div>
+                    <div class="img-wrapper"><img src="${img2}" alt="${titleEN}"></div>
+                    <div class="img-wrapper"><img src="${img3}" alt="${titleEN}"></div>
+                </div>
+                <p>${isBN ? descBN : descEN}</p>
+            </div>`;
+        }
+        document.getElementById('weather-form').addEventListener('submit',function(e){
+            e.preventDefault();
+            const weather=document.getElementById('weather-select').value;
+            const resultDiv=document.getElementById('destination-results');
+            const statusMsg=document.getElementById('status-msg');
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+            let html='';
+            let count=0;
+
+            if(!searchHistory.includes(weather)){ searchHistory.push(weather); }
+            document.getElementById('history-log').innerText= (isBN ? 'সম্প্রতি দেখা হয়েছে: ' : 'Recently viewed: ') + searchHistory.join(', ');
+
+            if(weather==='sunny'){
+                html+=createDestinationCard('The Maldives: Tropical Paradise', 'মালদ্বীপ: ক্রান্তীয় স্বর্গ', 'Escape to the legendary beauty of the Maldives! Endless sunshine and crystal-clear waters.', 'মালদ্বীপের কিংবদন্তি সৌন্দর্যে হারিয়ে যান! এখানে পাবেন অফুরন্ত রোদ এবং স্ফটিক স্বচ্ছ জল।', 'https://www.gokitetours.com/wp-content/uploads/2024/09/Best-Places-to-Visit-in-Male-Maldives-1200x675.webp','https://img.traveltriangle.com/blog/wp-content/uploads/2020/01/Places-To-Visit-In-Maldives_11th-jun1.jpg','https://www.maldives.com/_next/image?url=https%3A%2F%2Fmaldives.com%2Ffehurihi%2Fuploads%2FMaldives_Bodu_Beru_Dance_ebefae71af.jpg&w=3840&q=75');
+                html+=createDestinationCard('Phuket, Thailand', 'ফুকেত, থাইল্যান্ড', 'A thrilling blend of stunning beaches and rich culture. Perfect for water sports.', 'চমৎকার সৈকত এবং সমৃদ্ধ সংস্কৃতির এক রোমাঞ্চকর মিশ্রণ। জলক্রীড়ার জন্য উপযুক্ত।', 'https://acko-cms.ackoassets.com/Places_to_visit_in_Phuket_53347e9808.png','https://www.travelonline.com/phuket/culture-and-history/dance-thailand-dance-thailand-culture-86525-banner.jpg','https://media1.thrillophilia.com/filestore/wgvrkd07n7lln0ozmovzmebemcah_Temples_In_Phuket_fae9d3afca.jpg?w=400&dpr=2');
+                html+=createDestinationCard('Bali, Indonesia', 'বালি, ইন্দোনেশিয়া', 'Known as the Island of the Gods, perfect for wellness and cultural immersion.', 'দেবতাদের দ্বীপ হিসেবে পরিচিত, সুস্থতা এবং সাংস্কৃতিক নিমজ্জনের জন্য উপযুক্ত।', 'https://www.outlooktravelmag.com/media/bali-1-1679062958.profileImage.2x-1536x884.webp','https://media.istockphoto.com/id/1284142814/photo/balinese-rijsttafel-with-sate-lilit-pork-satay-gedang-mekuah-chicken-tum-fried-shrimp.jpg?s=612x612&w=0&k=20&c=eKpS6taK7-81m7qvKx-DBt4znb4VzKVfk_MEnRk5LHY=','https://media2.thrillophilia.com/images/photos/000/106/267/original/1530258837_shutterstock_725111986.jpg?w=753&h=450&dpr=1.5');
+                html+=createDestinationCard('Miami, USA', 'মিয়ামি, আমেরিকা', 'Latin culture meets Art Deco style. South Beach offers reliable sun and high-energy life.', 'ল্যাটিন সংস্কৃতির সাথে আর্ট ডেকো শৈলীর মিলন। সাউথ বিচ রোদ এবং প্রাণবন্ত জীবন অফার করে।', 'https://www.datocms-assets.com/34574/1654715173-1.jpg?auto=format&fit=max&w=1200','https://www.touropia.com/gfx/b/2017/05/espanola_way_miami-1.jpg','https://media.timeout.com/images/106127659/750/562/image.jpg');
+                html+=createDestinationCard('Fiji', 'ফিজি', 'Remote island hospitality with pristine white sands and island life.', 'প্রাচীন সাদা বালি এবং দ্বীপ জীবনের সাথে প্রত্যন্ত দ্বীপের আতিথেয়তা।', 'https://media2.thrillophilia.com/images/photos/000/347/502/original/1598510542_shutterstock_1133695913.jpg?w=753&h=450&dpr=1.5','https://eatdrinkandbekerry.net/wp-content/uploads/2022/01/Westin-Kitchen-Grill-Dining.jpg','https://media2.thrillophilia.com/images/photos/000/347/541/original/1598513371_shutterstock_1086033926.jpg?w=753&h=450&dpr=1.5');
+                html+=createDestinationCard('Cancún, Mexico', 'কানকুন, মেক্সিকো', 'Stunning turquoise beaches and access to ancient Mayan ruins.', 'অপূর্ব ফিরোজা সৈকত এবং প্রাচীন মায়ান ধ্বংসাবশেষ দেখার সুযোগ।', 'https://www.shutterstock.com/image-photo/cancun-quintana-roo-mexico-jan-600nw-2572924049.jpg','https://expertvagabond.com/wp-content/uploads/cancun-things-to-do-guide.jpg','https://i2.pickpik.com/photos/653/966/501/xcaret-cancun-mexico-vacation-e270c1c0d398909ff04542e6b9035499.jpg');
+                count=6;
+            } else if(weather==='mild'){
+                html+=createDestinationCard('Rome, Italy', 'রোম, ইতালি', 'Experience history while enjoying gelato in mild weather.', 'হালকা আবহাওয়ায় জেলাটো উপভোগ করার সাথে সাথে ইতিহাস অনুভব করুন।', 'https://media.cntraveler.com/photos/5413099217e4b1f634ef0183/master/pass/square-trastevere-rome-italy.jpg','https://media.timeout.com/images/105171647/image.jpg','https://media.istockphoto.com/id/891284194/photo/pasta-pizza-and-homemade-food-arrangement-in-a-restaurant-rome.jpg?s=612x612&w=0&k=20&c=w9dYWN9kqLixeJcN4OmTP4FCSMY4uh31nrXklBqIngw=');
+                html+=createDestinationCard('Kyoto, Japan', 'কিয়োটো, জাপান', 'Witness cherry blossoms or autumn leaves at ancient temples.', 'প্রাচীন মন্দিরে চেরি ব্লসম বা শরতের পাতার সাক্ষী থাকুন।', 'https://blog.japanwondertravel.com/wp-content/uploads/2021/03/kyoto-2276247_1920.jpg','https://cdn.shopify.com/s/files/1/0179/4388/7926/articles/pexels-satoshi-hirayama-2890017_e2050080-be04-479a-8f27-e3733f247736.png?v=1754055391&width=640&height=427&crop=center','https://afar.brightspotcdn.com/dims4/default/4680505/2147483647/strip/true/crop/3298x1750+101+0/resize/1440x764!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F0b%2Fa0%2F918cf0cd470ba0680e69a8683b76%2Ftravel-guides-kyoto-calin-stan-unsplash.jpg');
+                html+=createDestinationCard('Paris, France', 'প্যারিস, ফ্রান্স', 'City of Lights in spring or autumn. Perfect for cafe culture.', 'বসন্ত বা শরতের আলোর শহর। ক্যাফে সংস্কৃতির জন্য উপযুক্ত।', 'https://www.theartofgallivanting.com/web/images/destinations/europe/france/paris/about/Paris-About-1000.jpg','https://media.istockphoto.com/id/1403617423/photo/young-woman-tourist-in-sun-hat-and-white-dress-standing-in-front-of-eiffel-tower-in-paris-at.jpg?s=612x612&w=0&k=20&c=5M4C_uB1F7HVhLG1Z82yn3uthqAU_arGvpJiNO88bhg=','https://www.envoyage.com/sites/default/files/styles/full_size/public/Dest_Paris_Landing.jpg?itok=y9V2vJXd');
+                html+=createDestinationCard('Amsterdam, Netherlands', 'অ্যামস্টারডাম, নেদারল্যান্ডস', 'Cycle along scenic canals and visit famous museums.', 'মনোরম খালের পাশ দিয়ে সাইকেল চালান এবং বিখ্যাত যাদুঘর পরিদর্শন করুন।', 'https://www.outlooktravelmag.com/media/amsterdam-1-1679061661.profileImage.2x-1536x884.webp','https://cdn1.matadornetwork.com/blogs/1/2019/11/self-portrait-of-Vincent-Van-Gog-1200x805.jpg','https://www.goindigo.in/content/dam/s6web/in/en/assets/Destinations/international/amsterdam/no%20credit%20amster.png');
+                html+=createDestinationCard('Seville, Spain', 'সেভিল, স্পেন', 'Experience vibrant flamenco and delicious tapas.', 'প্রাণবন্ত ফ্ল্যামেনকো এবং সুস্বাদু তাপাসের অভিজ্ঞতা নিন।', 'https://www.reuters.com/resizer/v2/https%3A%2F%2Farchive-images.prod.global.a201836.reutersmedia.net%2F2016%2F04%2F06%2F2016-04-06T020619Z_2291_GF10000362417_RTRMADP_0_SPAIN-CULTURE.JPG?auth=ea20794042fba7b205cf3ead9ca48d377ebb9b989de6f7808de8d54a3db53863&width=1920&quality=80','https://www.annum-munir.com/hubfs/Images/Adventure/Seville/muslim-travel-guide-Seville-Spain.jpg','https://media.istockphoto.com/id/1001413008/photo/young-women-dance-flamenco-on-plaza-de-espana-in-seville-spain.jpg?s=612x612&w=0&k=20&c=MaO_XwI3KmD6WvEsoHPD00_ZRHPueDOz5tXoaYdQqck=');
+                html+=createDestinationCard('Vancouver, Canada', 'ভ্যাঙ্কুভার, কানাডা', 'Beautiful balance of urban life and natural scenery.', 'শহর জীবন এবং প্রাকৃতিক দৃশ্যের সুন্দর ভারসাম্য।', 'https://cdnarchitect.s3.ca-central-1.amazonaws.com/2020/10/23104859/VH-Vancouver_House-1905.jpg','https://vancouver.ca/images/cov/feature/vancouver-street-dance-festival-2017-featuring-christie-lee-charles-facebook.jpg','https://story.vancouver-historical-society.ca/wp-content/uploads/2014/11/CVA-1502-999.jpg');
+                count=6;
+            } else if(weather==='cool'){
+                html+=createDestinationCard('Scottish Highlands, UK', 'স্কটিশ হাইল্যান্ডস, যুক্তরাজ্য', 'Rugged adventure, hiking, and ancient castles await.', 'উঁচু-নিচু অ্যাডভেঞ্চার, হাইকিং এবং প্রাচীন দুর্গ আপনার জন্য অপেক্ষা করছে।', 'https://www.inspiringtravelscotland.com/wp-content/uploads/2019/08/Pap-of-Glencoe-Scottish-Highlands.png','https://images.stockcake.com/public/1/f/c/1fcdbaa2-ff0b-4e4e-a19f-1ef4aceabf6a_large/misty-highland-piper-stockcake.jpg','https://www.inspiringtravelscotland.com/wp-content/uploads/2017/12/t-banner.jpg');
+                html+=createDestinationCard('Dolomites, Italy', 'ডলোমাইটস, ইতালি', 'Hike through jagged peaks and green valleys.', 'অসম শিখর এবং সবুজ উপত্যকার মধ্য দিয়ে হাইকিং।', 'https://media.istockphoto.com/id/1161535015/photo/beautiful-mountain-scenery-with-popular-donkey-ears-shaped-rocks-and-donkey-seceda-dolomites.jpg?s=612x612&w=0&k=20&c=vyIBNGcW2CzaaAZD-J8CDxwecl9IJq6Ri-d4naC-rv4=','https://www.shutterstock.com/image-photo/breakfast-time-sudtirol-place-near-600nw-2510517681.jpg','https://hips.hearstapps.com/hmg-prod/images/dolomites-val-de-funes-and-san-giovanni-church-getty-1488569688.jpg');
+                html+=createDestinationCard('Patagonia', 'প্যারাগোনিয়া', 'Cool and crisp weather for trekking to iconic peaks.', 'আইকনিক শিখরে ট্রেকিংয়ের জন্য শীতল ও সতেজ আবহাওয়া।', 'https://media.istockphoto.com/id/117149827/photo/guanaco-at-torres-del-paine-xxxl.jpg?s=612x612&w=0&k=20&c=NGzn2ZVuLO1Y4-V12_Sanm-sR_1gDu-sdAlY8mF9yj0=','https://th-thumbnailer.cdn-si-edu.com/EuVUCxvM9jU-JC8TVJ8WC7N1PkU=/fit-in/1600x0/filters:focal(1111x868:1112x869)/https://tf-cmsv2-journeys-media.s3.amazonaws.com/filer/52/51/52519879-1560-4e02-b0f1-e5062038e7b9/arg_losglaciaresnp_peritomorenoglacier_ist_867132920.jpg','https://knowmadadventures.com/wp-content/uploads/2015/07/patagonia-lodges-gaucho-culture.jpg');
+                html+=createDestinationCard('Acadia Park, USA', 'অ্যাকাডিয়া পার্ক, আমেরিকা', 'Spectacular fall foliage and refreshing cool air.', 'অপূর্ব শরতের পাতা এবং সতেজ শীতল বাতাস।', 'https://media.istockphoto.com/id/1454480476/photo/vibrant-dawn-colors-over-jordan-pond-maine.jpg?s=612x612&w=0&k=20&c=aBkHRAsvR5i34yX95xKk1GJRQ48VK6-WS9rRWBd0P5A=','https://www.travelcaffeine.com/wp-content/uploads/2014/07/acadia-national-park-shoreline-sunrise-L.jpg','https://www.nps.gov/articles/images/Black-Bear_6.jpg?maxwidth=650&autorotate=false');
+                html+=createDestinationCard('Mount Fuji, Japan', 'মাউন্ট ফুজি, জাপান', 'Cool weather provides clear views of the mountain.', 'শীতল আবহাওয়া পাহাড়ের পরিষ্কার দৃশ্য প্রদান করে।', 'https://www.datocms-assets.com/101439/1731490604-chureito-pagoda.webp?auto=format&h=1000&w=2000','https://plus.unsplash.com/premium_photo-1661962643046-198516c2bec0?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bXQlMjBmdWppfGVufDB8fDB8fHww','https://thumbs.dreamstime.com/b/pink-cherry-blossom-tree-mount-fuji-background-springtime-landscape-japan-blossoms-312796072.jpg');
+                html+=createDestinationCard('Queenstown, NZ', 'কুইন্সটাউন, নিউজিল্যান্ড', 'Adventure capital with vibrant blue lakes and mountains.', 'প্রাণবন্ত নীল হ্রদ এবং পাহাড় সহ অ্যাডভেঞ্চারের রাজধানী।', 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Queenstown_1_%288168013172%29.jpg','https://i.cdn.newsbytesapp.com/images/28720721710802056.jpeg','https://www.newzealand.com/assets/Tourism-NZ/Queenstown/img-1536052373-8698-8672-3696645585_340259a696_o__aWxvdmVrZWxseQo_FocalPointCropWzQzMCw2MzAsNDYsNjYsNzUsImpwZyIsNjUsMi41XQ.jpg');
+                count=6;
+            } else if(weather==='snowy'){
+                html+=createDestinationCard('Swiss Alps', 'সুইস আল্পস', 'World-class skiing and romantic train rides.', 'বিশ্বমানের স্কিইং এবং রোমান্টিক ট্রেন ভ্রমণ।', 'https://t4.ftcdn.net/jpg/02/81/14/83/360_F_281148366_Uw03PoKAGUZIAWecL5Op35YPMa7os2uC.jpg','https://media.houseandgarden.co.uk/photos/6787e1ac718904295172623a/3:2/w_4998,h_3332,c_limit/2410HouseGardenIIIDreiBergeSwitzerland5247-production_digital.jpg','https://images.squarespace-cdn.com/content/v1/53eb4da9e4b0ef9279a1ba95/1607287972672-CD3UOC74O2E3EM78WBUG/029_switzerland_mountains_lake_travel_photo_by_chymomore.jpg');
+                html+=createDestinationCard('Lapland, Finland', 'ল্যাপল্যান্ড, ফিনল্যান্ড', 'Northern Lights sightings and reindeer sleigh rides.', 'অরোরা বোরিয়ালিস দেখা এবং রেইনডিয়ার স্লেজ ভ্রমণ।', 'https://www.thecutlerychronicles.com/wp-content/uploads/2020/02/Aurora-Cabins-Saariselk%C3%A4-Finnish-Lapland-1440x786.jpg','https://media.istockphoto.com/id/1312344874/photo/watching-a-night-sky-with-aurora-borealis.jpg?s=612x612&w=0&k=20&c=2KeTDRJaO15aeH3SCWB166c7m_xLJiPJyxVmiTLOmds=','https://cdn.kimkim.com/files/a/images/f699ac7dcdf28b11cce024b75dcdb2adb60fe490/original-5a38110b6b6dfe81450f570e2c1623c8.jpg');
+                html+=createDestinationCard('Banff, Canada', 'ব্যানফ, কানাডা', 'Skiing at Lake Louise and ice skating on frozen lakes.', 'লেক লুইসে স্কিইং এবং হিমায়িত হ্রদে আইস স্কেটিং।', 'https://www.rvcj.com/wp-content/uploads/2024/03/6-Banff.jpg','https://media.istockphoto.com/id/514773355/photo/landscape-sunset-view-of-morain-lake-and-mountain-range.jpg?s=612x612&w=0&k=20&c=cgoEjmz16_8XqglLR-BprRBnT8s9glyLJBJXoTYuJmM=','https://media.istockphoto.com/id/1408749014/photo/sunrise-clouds-over-a-mountain-road-through-the-town-of-banff.jpg?s=612x612&w=0&k=20&c=58-GDBLM6hvbq-qXbFsilmcJUj5KYqf2hzGopXW8CL4=');
+                html+=createDestinationCard('Iceland', 'আইসল্যান্ড', 'Frozen waterfalls and blue ice caves.', 'হিমায়িত জলপ্রপাত এবং নীল বরফের গুহা।', 'https://www.bluecarrental.is/media/1/iceland-fun-fact.jpg?w=330px','https://thecultureist.com/wp-content/uploads/2012/06/reyk-main.jpg','https://cdn.24.co.za/files/Cms/General/d/7918/397640283e0b4f38b797b5ce15c40ee9.jpg');
+                html+=createDestinationCard('St. Petersburg, Russia', 'সেন্ট পিটার্সবার্গ, রাশিয়া', 'Grand palaces blanketed in snow and magical winter.', 'তুষারাবৃত বিশাল প্রাসাদ এবং জাদুকরী শীতকালীন জাদুঘর।', 'https://wallpapers.com/images/hd/aesthetic-st-petersburg-cathedral-3n7vb2wf2u5l81m5.jpg','https://hblimg.mmtcdn.com/content/hubble/img/st_petersburg/mmt/activities/t_ufs/m_activities_st_petersburg_winter_palace_l_380_570.jpg','https://www.visitrussia.com/assets/thumbnails/9f/9f4e60b029156460a99076f12f941884.jpg');
+                html+=createDestinationCard('Hokkaido, Japan', 'হোক্কাইডো, জাপান', 'Best powder snow in the world and outdoor onsens.', 'বিশ্বের সেরা তুষার এবং বাইরের উষ্ণ প্রস্রবণ (অনসেন)।', 'https://res.cloudinary.com/jnto/image/upload/w_1080,h_720,c_fill,f_auto,fl_lossy,q_60/v1/media/filer_public/8b/e0/8be0bf94-fce1-4a77-a31b-9cee7bf19a16/20160422_hakodate_1778_l_bgkldl','https://media.istockphoto.com/id/1365977387/photo/ramen-with-steaming-sizzle.jpg?s=612x612&w=0&k=20&c=8-Dij3YocgfVa2kj37msXT_iqzIgbqq0Ta3c1G4_-A0=','https://travelnation.co.uk/sites/default/files/900x600-japan-hokkaido-shikisei-hill-biei.jpg');
+                count=6;
+            }
+            resultDiv.innerHTML=html
+        });
+    </script>
+</body>
+</html>

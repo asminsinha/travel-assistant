@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Local Environment - Travel Assistant</title>
+    <style>
+        :root {--brand-red: #FF0000;--brand-blue: #0000FF;--bg-gray: #f0f0f0;--nav-bg: #dddddd;--text-dark: #333;}
+        * {box-sizing: border-box;}
+        body {font-family: Arial,sans-serif;margin: 0;background-color: var(--bg-gray);color: var(--text-dark);}
+        header {text-align: center;padding: 20px 0;}
+        h1 {color: var(--brand-red);font-size: 38px;margin: 0;}
+        h2,h3 {color: var(--brand-blue);text-align: center;}
+        .nav-menu {list-style: none;padding: 10px 0;margin: 0;text-align: center;background-color: var(--nav-bg);}
+        .nav-menu li {display: inline-block;margin: 0 8px;}
+        .nav-menu li a {text-decoration: none;color: #333;font-size: 14px;font-weight: 600;}
+        .nav-menu li a:hover {color: var(--brand-red);}
+        .content-container {width: 85%;margin: 20px auto;padding: 20px;background-color: white;border: 1px solid #ccc;}
+        .filter-section {max-width: 700px;margin: 20px auto;padding: 25px;background-color: #f9f9f9;border: 1px solid #999;text-align: center;}
+        select,button {width: 80%;padding: 12px;margin: 10px 0;font-size: 16px;}
+        button {background: var(--brand-blue);color: white;border: none;cursor: pointer;font-weight: bold;}
+        .destination-card {background-color: #fff;border: 1px solid #aaa;margin-bottom: 30px;padding: 20px;border-left: 10px solid var(--brand-red);}
+        .image-gallery {display: flex;justify-content: space-between;gap: 10px;margin: 20px 0;}
+        .img-wrapper {flex: 1;height: 180px;overflow: hidden;border: 1px solid #ddd;}
+        
+        /* ADDED ZOOM EFFECT BELOW */
+        .img-wrapper img {width: 100%;height: 100%;object-fit: cover;transition: transform 0.3s ease;}
+        .img-wrapper:hover img {transform: scale(1.1);cursor: pointer;}
+
+        .lang-bn { display: none; }
+        .lang-btn { 
+            position: fixed; 
+            top: 13px; 
+            right: 13px; 
+            background-color: #FF0000; 
+            color: white; 
+            border: 3px solid white; 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            z-index: 1000; 
+            border-radius: 5px;
+            width: auto;
+            box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <button class="lang-btn" onclick="toggleLanguage()">EN / বাংলা</button>
+
+    <header>
+        <h1>
+            <span class="lang-en">Environment and Terrain Preference</span>
+            <span class="lang-bn">পরিবেশ এবং ভূখণ্ড পছন্দ</span>
+        </h1>
+        <p style="font-style: italic;">
+            <span class="lang-en">Choose the backdrop for your next adventure!</span>
+            <span class="lang-bn">আপনার পরবর্তী অ্যাডভেঞ্চারের জন্য পটভূমি চয়ন করুন!</span>
+        </p>
+    </header>
+    <ul class="nav-menu">
+        <li><a href="index.html"><span class="lang-en">1. Home Page</span><span class="lang-bn">১. হোম পেজ</span></a></li>
+        <li><a href="planner.html"><span class="lang-en">2. Sign in</span><span class="lang-bn">২. সাইন ইন</span></a></li>
+        <li><a href="destination_list.html"><span class="lang-en">3. Destinations List</span><span class="lang-bn">৩. গন্তব্য তালিকা</span></a></li>
+        <li><a href="budget.html"><span class="lang-en">4. Budget Calculator</span><span class="lang-bn">৪. বাজেট ক্যালকুলেটর</span></a></li>
+        <li><a href="weather.html"><span class="lang-en">5. Weather Conditions</span><span class="lang-bn">৫. আবহাওয়ার খবর</span></a></li>
+        <li><a href="local_env.html" style="color: var(--brand-red);"><span class="lang-en">6. Local Environment</span><span class="lang-bn">৬. স্থানীয় পরিবেশ</span></a></li>
+        <li><a href="culture.html"><span class="lang-en">7. Culture Guide</span><span class="lang-bn">৭. সংস্কৃতি নির্দেশিকা</span></a></li>
+        <li><a href="gallery.html"><span class="lang-en">8. Photo Gallery</span><span class="lang-bn">৮. ফটো গ্যালারি</span></a></li>
+        <li><a href="about.html"><span class="lang-en">9. About Us</span><span class="lang-bn">৯. আমাদের সম্পর্কে</span></a></li>
+        <li><a href="contact.html"><span class="lang-en">10. Contact Us</span><span class="lang-bn">১০. যোগাযোগ করুন</span></a></li>
+    </ul>
+    <div class="content-container">
+        <h2>
+            <span class="lang-en">Environment Filter</span>
+            <span class="lang-bn">পরিবেশ ফিল্টার</span>
+        </h2>
+        <div class="filter-section">
+            <h3>
+                <span class="lang-en">Select Land Type:</span>
+                <span class="lang-bn">জমির ধরন নির্বাচন করুন:</span>
+            </h3>
+            <select id="env-select">
+                <option value="coastal">Coastal & Island Terrain</option>
+                <option value="metropolitan">Metropolitan & Cityscape</option>
+                <option value="alpine">Alpine & Highland Peaks</option>
+                <option value="wilderness">Wilderness & Nature Reserves</option>
+            </select>
+            <button onclick="displayEnv()">
+                <span class="lang-en">Explore Surroundings</span>
+                <span class="lang-bn">চারপাশ অন্বেষণ করুন</span>
+            </button>
+        </div>
+        <hr>
+        <div id="env-results"></div>
+    </div>
+
+    <script>
+        function toggleLanguage() {
+            const isEnglish = document.querySelector('.lang-bn').style.display !== 'inline';
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isEnglish ? 'none' : 'inline');
+            document.querySelectorAll('.lang-bn').forEach(el => el.style.display = isEnglish ? 'inline' : 'none');
+            
+            const dropdown = document.getElementById('env-select');
+            if (isEnglish) {
+                dropdown.options[0].text = "উপকূলীয় এবং দ্বীপ অঞ্চল";
+                dropdown.options[1].text = "মহানগর এবং সিটিস্কেপ";
+                dropdown.options[2].text = "আল্পাইন এবং উচ্চভূমি শৃঙ্গ";
+                dropdown.options[3].text = "মরুভূমি এবং প্রকৃতি সংরক্ষণ";
+            } else {
+                dropdown.options[0].text = "Coastal & Island Terrain";
+                dropdown.options[1].text = "Metropolitan & Cityscape";
+                dropdown.options[2].text = "Alpine & Highland Peaks";
+                dropdown.options[3].text = "Wilderness & Nature Reserves";
+            }
+            displayEnv();
+        }
+
+        function createCard(t,d,i1,i2,i3){
+            return `<div class="destination-card"><h4>${t}</h4><div class="image-gallery"><div class="img-wrapper"><img src="${i1}"></div><div class="img-wrapper"><img src="${i2}"></div><div class="img-wrapper"><img src="${i3}"></div></div><p>${d}</p></div>`;
+        }
+
+        function displayEnv(){
+            const env=document.getElementById('env-select').value;
+            const res=document.getElementById('env-results');
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+            let h='';
+            if(env==='coastal'){
+                h+=createCard(isBN ? 'মালদ্বীপ' : 'The Maldives', isBN ? 'প্রবাল প্রাচীর দ্বারা বেষ্টিত নিচু প্রবাল দ্বীপ।' : 'Low-lying coral islands surrounded by reef flats.','https://www.gokitetours.com/wp-content/uploads/2024/09/Best-Places-to-Visit-in-Male-Maldives-1200x675.webp','https://img.traveltriangle.com/blog/wp-content/uploads/2020/01/Places-To-Visit-In-Maldives_11th-jun1.jpg','https://www.maldives.com/_next/image?url=https%3A%2F%2Fmaldives.com%2Ffehurihi%2Fuploads%2FMaldives_Bodu_Beru_Dance_ebefae71af.jpg&w=3840&q=75');
+                h+=createCard(isBN ? 'বালি, ইন্দোনেশিয়া' : 'Bali,Indonesia', isBN ? 'সবুজ গ্রীষ্মমন্ডলীয় উপকূলরেখার সাথে আগ্নেয়গিরির উপকূল।' : 'Volcanic coastlines meeting lush tropical shorelines.','https://www.outlooktravelmag.com/media/bali-1-1679062958.profileImage.2x-1536x884.webp','https://media.istockphoto.com/id/1284142814/photo/balinese-rijsttafel-with-sate-lilit-pork-satay-gedang-mekuah-chicken-tum-fried-shrimp.jpg?s=612x612&w=0&k=20&c=eKpS6taK7-81m7qvKx-DBt4znb4VzKVfk_MEnRk5LHY=','https://media2.thrillophilia.com/images/photos/000/106/267/original/1530258837_shutterstock_725111986.jpg?w=753&h=450&dpr=1.5');
+                h+=createCard(isBN ? 'ফুকেট, থাইল্যান্ড' : 'Phuket,Thailand', isBN ? 'আন্দামান সাগরের চুনাপাথরের ক্লিফ এবং বালুকাময় উপসাগর।' : 'Andaman Sea limestone cliffs and sandy bays.','https://acko-cms.ackoassets.com/Places_to_visit_in_Phuket_53347e9808.png','https://www.travelonline.com/phuket/culture-and-history/dance-thailand-dance-thailand-culture-86525-banner.jpg','https://media1.thrillophilia.com/filestore/wgvrkd07n7lln0ozmovzmebemcah_Temples_In_Phuket_fae9d3afca.jpg?w=400&dpr=2');
+                h+=createCard(isBN ? 'ফিজি দ্বীপপুঞ্জ' : 'Fiji Islands', isBN ? 'রুক্ষ আগ্নেয়গিরির ল্যান্ডস্কেপ এবং প্রবাল উপহ্রদ।' : 'Rugged volcanic landscapes and coral lagoons.','https://media2.thrillophilia.com/images/photos/000/347/502/original/1598510542_shutterstock_1133695913.jpg?w=753&h=450&dpr=1.5','https://eatdrinkandbekerry.net/wp-content/uploads/2022/01/Westin-Kitchen-Grill-Dining.jpg','https://media2.thrillophilia.com/images/photos/000/347/541/original/1598513371_shutterstock_1086033926.jpg?w=753&h=450&dpr=1.5');
+                h+=createCard(isBN ? 'কানকুন, মেক্সিকো' : 'Cancun,Mexico', isBN ? 'ইউকাটান উপদ্বীপের উপকূলরেখা এবং চুনাপাথরের ডোবা।' : 'Yucatan Peninsula coastline with limestone sinkholes nearby.','https://www.shutterstock.com/image-photo/cancun-quintana-roo-mexico-jan-600nw-2572924049.jpg','https://expertvagabond.com/wp-content/uploads/cancun-things-to-do-guide.jpg','https://i2.pickpik.com/photos/653/966/501/xcaret-cancun-mexico-vacation-e270c1c0d398909ff04542e6b9035499.jpg');
+            }else if(env==='metropolitan'){
+                h+=createCard(isBN ? 'প্যারিস, ফ্রান্স' : 'Paris,France', isBN ? 'আইকনিক হাউসম্যান বুলেভার্ড বিশিষ্ট ঘন শহুরে বিন্যাস।' : 'Dense urban layout featuring iconic Haussmann boulevards.','https://www.theartofgallivanting.com/web/images/destinations/europe/france/paris/about/Paris-About-1000.jpg','https://media.istockphoto.com/id/1403617423/photo/young-woman-tourist-in-sun-hat-and-white-dress-standing-in-front-of-eiffel-tower-in-paris-at.jpg?s=612x612&w=0&k=20&c=5M4C_uB1F7HVhLG1Z82yn3uthqAU_arGvpJiNO88bhg=','https://www.envoyage.com/sites/default/files/styles/full_size/public/Dest_Paris_Landing.jpg?itok=y9V2vJXd');
+                h+=createCard(isBN ? 'রোম, ইতালি' : 'Rome,Italy', isBN ? 'সাতটি পাহাড়ের ওপর নির্মিত ঐতিহাসিক শহর।' : 'Historic cityscape built upon seven hills.','https://media.cntraveler.com/photos/5413099217e4b1f634ef0183/master/pass/square-trastevere-rome-italy.jpg','https://media.timeout.com/images/105171647/image.jpg','https://media.istockphoto.com/id/891284194/photo/pasta-pizza-and-homemade-food-arrangement-in-a-restaurant-rome.jpg?s=612x612&w=0&k=20&c=w9dYWN9kqLixeJcN4OmTP4FCSMY4uh31nrXklBqIngw=');
+                h+=createCard(isBN ? 'আমস্টারডাম, নেদারল্যান্ডস' : 'Amsterdam,NL', isBN ? 'অনন্য ঘনীভূত খাল রিং শহুরে পরিবেশ।' : 'Unique concentric canal ring urban environment.','https://www.outlooktravelmag.com/media/amsterdam-1-1679061661.profileImage.2x-1536x884.webp','https://cdn1.matadornetwork.com/blogs/1/2019/11/self-portrait-of-Vincent-Van-Gog-1200x805.jpg','https://www.goindigo.in/content/dam/s6web/in/en/assets/Destinations/international/amsterdam/no%20credit%20amster.png');
+                h+=createCard(isBN ? 'মায়ামি, মার্কিন যুক্তরাষ্ট্র' : 'Miami,USA', isBN ? 'আধুনিক স্কাইলাইনের সাথে আর্ট ডেকো শহুরে স্থাপত্য।' : 'Art Deco urban architecture alongside modern skylines.','https://www.datocms-assets.com/34574/1654715173-1.jpg?auto=format&fit=max&w=1200','https://www.touropia.com/gfx/b/2017/05/espanola_way_miami-1.jpg','https://media.timeout.com/images/106127659/750/562/image.jpg');
+                h+=createCard(isBN ? 'কিউটো, জাপান' : 'Kyoto,Japan', isBN ? 'মন্দির-বিন্দু পাহাড়ের সাথে ঐতিহ্যবাহী মহানগর গ্রিড।' : 'Traditional metropolitan grid with temple-dotted hills.','https://blog.japanwondertravel.com/wp-content/uploads/2021/03/kyoto-2276247_1920.jpg','https://cdn.shopify.com/s/files/1/0179/4388/7926/articles/pexels-satoshi-hirayama-2890017_e2050080-be04-479a-8f27-e3733f247736.png?v=1754055391&width=640&height=427&crop=center','https://afar.brightspotcdn.com/dims4/default/4680505/2147483647/strip/true/crop/3298x1750+101+0/resize/1440x764!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F0b%2Fa0%2F918cf0cd470ba0680e69a8683b76%2Ftravel-guides-kyoto-calin-stan-unsplash.jpg');
+            }else if(env==='alpine'){
+                h+=createCard(isBN ? 'সুইস আল্পস' : 'Swiss Alps', isBN ? 'উচ্চ-উচ্চতা শৃঙ্গ এবং হিমবাহ উপত্যকা ব্যবস্থা।' : 'High-altitude peaks and glacial valley systems.','https://t4.ftcdn.net/jpg/02/81/14/83/360_F_281148366_Uw03PoKAGUZIAWecL5Op35YPMa7os2uC.jpg','https://media.houseandgarden.co.uk/photos/6787e1ac718904295172623a/3:2/w_4998,h_3332,c_limit/2410HouseGardenIIIDreiBergeSwitzerland5247-production_digital.jpg','https://images.squarespace-cdn.com/content/v1/53eb4da9e4b0ef9279a1ba95/1607287972672-CD3UOC74O2E3EM78WBUG/029_switzerland_mountains_lake_travel_photo_by_chymomore.jpg');
+                h+=createCard(isBN ? 'ব্যানফ, কানাডা' : 'Banff,Canada', isBN ? 'রুক্ষ কানাডিয়ান রকিজের হৃদয়।' : 'The heart of the rugged Canadian Rockies.','https://www.rvcj.com/wp-content/uploads/2024/03/6-Banff.jpg','https://media.istockphoto.com/id/514773355/photo/landscape-sunset-view-of-morain-lake-and-mountain-range.jpg?s=612x612&w=0&k=20&c=cgoEjmz16_8XqglLR-BprRBnT8s9glyLJBJXoTYuJmM=','https://media.istockphoto.com/id/1408749014/photo/sunrise-clouds-over-a-mountain-road-through-the-town-of-banff.jpg?s=612x612&w=0&k=20&c=58-GDBLM6hvbq-qXbFsilmcJUj5KYqf2hzGopXW8CL4=');
+                h+=createCard(isBN ? 'প্যাটাগোনিয়া' : 'Patagonia', isBN ? 'জ্যাগড গ্রানাইট টাওয়ার এবং বিশাল বরফ ক্ষেত্র।' : 'Jagged granite towers and massive ice fields.','https://media.istockphoto.com/id/117149827/photo/guanaco-at-torres-del-paine-xxxl.jpg?s=612x612&w=0&k=20&c=NGzn2ZVuLO1Y4-V12_Sanm-sR_1gDu-sdAlY8mF9yj0=','https://th-thumbnailer.cdn-si-edu.com/EuVUCxvM9jU-JC8TVJ8WC7N1PkU=/fit-in/1600x0/filters:focal(1111x868:1112x869)/https://tf-cmsv2-journeys-media.s3.amazonaws.com/filer/52/51/52519879-1560-4e02-b0f1-e5062038e7b9/arg_losglaciaresnp_peritomorenoglacier_ist_867132920.jpg','https://knowmadadventures.com/wp-content/uploads/2015/07/patagonia-lodges-gaucho-culture.jpg');
+                h+=createCard(isBN ? 'কুইন্সটাউন, নিউজিল্যান্ড' : 'Queenstown,NZ', isBN ? 'গভীর হিমবাহ হ্রদ দ্বারা বেষ্টিত দক্ষিণ আল্পস ভূখণ্ড।' : 'Southern Alps terrain surrounded by deep glacial lakes.','https://upload.wikimedia.org/wikipedia/commons/c/c9/Queenstown_1_%288168013172%29.jpg','https://i.cdn.newsbytesapp.com/images/28720721710802056.jpeg','https://www.newzealand.com/assets/Tourism-NZ/Queenstown/img-1536052373-8698-8672-3696645585_340259a696_o__aWxvdmVrZWxseQo_FocalPointCropWzQzMCw2MzAsNDYsNjYsNzUsImpwZyIsNjUsMi41XQ.jpg');
+                h+=createCard(isBN ? 'হোক্কাইডো, জাপান' : 'Hokkaido,Japan', isBN ? 'আগ্নেয়গিরির শৈলশিরা সহ পাহাড়ি উত্তর দ্বীপ।' : 'Mountainous northern island with volcanic ridges.','https://res.cloudinary.com/jnto/image/upload/w_1080,h_720,c_fill,f_auto,fl_lossy,q_60/v1/media/filer_public/8b/e0/8be0bf94-fce1-4a77-a31b-9cee7bf19a16/20160422_hakodate_1778_l_bgkldl','https://media.istockphoto.com/id/1365977387/photo/ramen-with-steaming-sizzle.jpg?s=612x612&w=0&k=20&c=8-Dij3YocgfVa2kj37msXT_iqzIgbqq0Ta3c1G4_-A0=','https://travelnation.co.uk/sites/default/files/900x600-japan-hokkaido-shikisei-hill-biei.jpg');
+            }else if(env==='wilderness'){
+                h+=createCard(isBN ? 'স্কটিশ হাইল্যান্ডস' : 'The Highlands', isBN ? 'নিভৃত স্বাদু পানির হ্রদ এবং পাহাড়ি এলাকা।' : 'Undulating moorlands and secluded freshwater lochs.','https://www.inspiringtravelscotland.com/wp-content/uploads/2019/08/Pap-of-Glencoe-Scottish-Highlands.png','https://images.stockcake.com/public/1/f/c/1fcdbaa2-ff0b-4e4e-a19f-1ef4aceabf6a_large/misty-highland-piper-stockcake.jpg','https://www.inspiringtravelscotland.com/wp-content/uploads/2017/12/t-banner.jpg');
+                h+=createCard(isBN ? 'সেন্ট পিটার্সবার্গ আউটস্কার্টস' : 'St. Petersburg Outskirts', isBN ? 'বোরিয়াল বন এবং বিশাল জলাভূমি সিস্টেম।' : 'Boreal forests and vast wetland systems.','https://wallpapers.com/images/hd/aesthetic-st-petersburg-cathedral-3n7vb2wf2u5l81m5.jpg','https://hblimg.mmtcdn.com/content/hubble/img/st_petersburg/mmt/activities/t_ufs/m_activities_st_petersburg_winter_palace_l_380_570.jpg','https://www.visitrussia.com/assets/thumbnails/9f/9f4e60b029156460a99076f12f941884.jpg');
+                h+=createCard(isBN ? 'উত্তর জাপান' : 'Northern Japan', isBN ? 'ঘন বন মরুভূমি এবং ভূতাত্ত্বিক অঞ্চল।' : 'Dense forest wilderness and geothermal regions.','https://travelnation.co.uk/sites/default/files/900x600-japan-hokkaido-shikisei-hill-biei.jpg','https://res.cloudinary.com/jnto/image/upload/w_1080,h_720,c_fill,f_auto,fl_lossy,q_60/v1/media/filer_public/8b/e0/8be0bf94-fce1-4a77-a31b-9cee7bf19a16/20160422_hakodate_1778_l_bgkldl','https://media.istockphoto.com/id/1365977387/photo/ramen-with-steaming-sizzle.jpg?s=612x612&w=0&k=20&c=8-Dij3YocgfVa2kj37msXT_iqzIgbqq0Ta3c1G4_-A0=');
+                h+=createCard(isBN ? 'আন্দালুসিয়ান গ্রামাঞ্চল' : 'Andalusian Countryside', isBN ? 'শুষ্ক সমভূমি এবং জলপাই বাগানের ল্যান্ডস্কেপ।' : 'Arid plains and olive grove landscapes.','https://www.reuters.com/resizer/v2/https%3A%2F%2Farchive-images.prod.global.a201836.reutersmedia.net%2F2016%2F04%2F06%2F2016-04-06T020619Z_2291_GF10000362417_RTRMADP_0_SPAIN-CULTURE.JPG?auth=ea20794042fba7b205cf3ead9ca48d377ebb9b989de6f7808de8d54a3db53863&width=1920&quality=80','https://www.annum-munir.com/hubfs/Images/Adventure/Seville/muslim-travel-guide-Seville-Spain.jpg','https://media.istockphoto.com/id/1001413008/photo/young-women-dance-flamenco-on-plaza-de-espana-in-seville-spain.jpg?s=612x612&w=0&k=20&c=MaO_XwI3KmD6WvEsoHPD00_ZRHPueDOz5tXoaYdQqck=');
+                h+=createCard(isBN ? 'বালি হিন্টারল্যান্ডস' : 'Bali Hinterlands', isBN ? 'গ্রীষ্মমন্ডলীয় রেইনফরেস্ট এবং সোপানযুক্ত নদী উপত্যকা।' : 'Tropical rainforest and terraced river valleys.','https://www.outlooktravelmag.com/media/bali-1-1679062958.profileImage.2x-1536x884.webp','https://media.istockphoto.com/id/1284142814/photo/balinese-rijsttafel-with-sate-lilit-pork-satay-gedang-mekuah-chicken-tum-fried-shrimp.jpg?s=612x612&w=0&k=20&c=eKpS6taK7-81m7qvKx-DBt4znb4VzKVfk_MEnRk5LHY=','https://media2.thrillophilia.com/images/photos/000/106/267/original/1530258837_shutterstock_725111986.jpg?w=753&h=450&dpr=1.5');
+            }
+            res.innerHTML=h;
+        }
+    </script>
+</body>
+</html>

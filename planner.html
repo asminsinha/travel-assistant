@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Plan Your Trip - Travel Assistant</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            background-color: #f0f0f0; 
+            overflow-y: auto; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header { background-color: #f0f0f0; padding-bottom: 5px; }
+        h1.site-title { color: #FF0000; text-align: center; font-size: 28px; margin: 10px 0; }
+        
+        .nav-menu { 
+            list-style: none; 
+            padding: 10px 0; 
+            text-align: center; 
+            background-color: #dddddd; 
+            margin: 0; 
+            border-bottom: 1px solid #ccc;
+        }
+        .nav-menu li { display: inline-block; margin: 0 8px; }
+        .nav-menu li a { 
+            text-decoration: none; 
+            color: #333; 
+            font-size: 14px; 
+            font-weight: 600; 
+            transition: color 0.3s;
+        }
+        .nav-menu li a:hover { color: #FF0000; }
+
+        .split-container { display: flex; flex: 1; }
+
+        .visual-side {
+            flex: 0.8; 
+            background: linear-gradient(rgba(0,0,255,0.4), rgba(255,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .form-side {
+            flex: 1.2;
+            background: white;
+            padding: 40px 60px;
+            box-shadow: -10px 0 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 { color: #FF0000; font-size: 32px; margin-bottom: 10px; }
+        p.subtitle { color: #666; margin-bottom: 30px; }
+
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-weight: bold; color: #0000FF; margin-bottom: 5px; }
+        .input-group input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid #ddd; 
+            border-radius: 4px; 
+            font-size: 16px; 
+            box-sizing: border-box;
+        }
+        .input-group input:focus { border-color: #0000FF; outline: none; }
+
+        .login-btn {
+            background: #0000FF;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 10px;
+            transition: 0.4s;
+            width: 100%;
+        }
+        .login-btn:hover { 
+            background: #FF0000; 
+            transform: translateY(-2px); 
+            box-shadow: 0 5px 15px rgba(255,0,0,0.3); 
+        }
+
+        .social-login {
+            margin-top: 25px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .social-icons img {
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .social-icons img:hover { transform: scale(1.2); }
+
+        .lang-bn { display: none; }
+        .lang-btn { 
+            position: fixed; 
+            top: 15px; 
+            right: 20px; 
+            background-color: #FF0000; 
+            color: white; 
+            border: 2px solid white; 
+            padding: 5px 12px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            z-index: 1000; 
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <button class="lang-btn" onclick="toggleLanguage()">EN / বাংলা</button>
+
+    <header>
+        <h1 class="site-title">
+            <span class="lang-en">Travel Assistant Platform</span>
+            <span class="lang-bn">ট্রাভেল অ্যাসিস্ট্যান্ট প্ল্যাটফর্ম</span>
+        </h1>
+        <ul class="nav-menu">
+            <li><a href="index.html"><span class="lang-en">1. Home</span><span class="lang-bn">১. হোম</span></a></li>
+            <li><a href="planner.html" style="color:red"><span class="lang-en">2. Sign in</span><span class="lang-bn">২. সাইন ইন</span></a></li>
+            <li><a href="destination_list.html"><span class="lang-en">3. Destinations List</span><span class="lang-bn">৩. গন্তব্য তালিকা</span></a></li>
+            <li><a href="budget.html"><span class="lang-en">4. Budget Planner</span><span class="lang-bn">৪. বাজেট প্ল্যানার</span></a></li>
+            <li><a href="weather.html"><span class="lang-en">5. Weather Conditions</span><span class="lang-bn">৫. আবহাওয়ার খবর</span></a></li>
+            <li><a href="local_env.html"><span class="lang-en">6. Local Environment</span><span class="lang-bn">৬. স্থানীয় পরিবেশ</span></a></li>
+            <li><a href="culture.html"><span class="lang-en">7. Culture Guide</span><span class="lang-bn">৭. সংস্কৃতি নির্দেশিকা</span></a></li>
+            <li><a href="gallery.html"><span class="lang-en">8. Photo Gallery</span><span class="lang-bn">৮. ফটো গ্যালারি</span></a></li>
+            <li><a href="about.html"><span class="lang-en">9. About Us</span><span class="lang-bn">৯. আমাদের সম্পর্কে</span></a></li>
+            <li><a href="contact.html"><span class="lang-en">10. Contact Us</span><span class="lang-bn">১০. যোগাযোগ করুন</span></a></li>
+        </ul>
+    </header>
+
+    <div class="split-container">
+        <div class="visual-side">
+            <h1 id="hero-text" style="font-size: 40px; margin:0;">
+                <span class="lang-en">ADVENTURE AWAITS</span>
+                <span class="lang-bn">অভিযান অপেক্ষা করছে</span>
+            </h1>
+            <p id="hero-sub" style="color: white; font-size: 18px; font-style: italic;">
+                <span class="lang-en">Unlock personalized itineraries and secret deals.</span>
+                <span class="lang-bn">ব্যক্তিগতকৃত ভ্রমণ পরিকল্পনা এবং গোপন ডিলগুলো আনলক করুন।</span>
+            </p>
+        </div>
+
+        <div class="form-side">
+            <h2 id="form-title">
+                <span class="lang-en">Welcome Back</span>
+                <span class="lang-bn">স্বাগতম</span>
+            </h2>
+            <p class="subtitle" id="form-sub">
+                <span class="lang-en">Log in to access your saved trips and travel preferences.</span>
+                <span class="lang-bn">আপনার সংরক্ষিত ট্রিপ এবং ভ্রমণ পছন্দগুলো অ্যাক্সেস করতে লগ ইন করুন।</span>
+            </p>
+
+            <form id="loginForm">
+                <div class="input-group" id="usernameGroup">
+                    <label><span class="lang-en">Username</span><span class="lang-bn">ব্যবহারকারীর নাম</span></label>
+                    <input type="text" id="username" placeholder="Enter your name">
+                </div>
+
+                <div class="input-group">
+                    <label><span class="lang-en">Email Address</span><span class="lang-bn">ইমেল ঠিকানা</span></label>
+                    <input type="email" id="email" placeholder="explorer@travel.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label><span class="lang-en">Password</span><span class="lang-bn">পাসওয়ার্ড</span></label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div id="authActions" style="display: flex; gap: 10px;">
+                    <button type="button" class="login-btn" id="loginBtn" style="margin-top: 10px; flex: 1;">
+                        <span class="lang-en">Log In</span><span class="lang-bn">লগ ইন</span>
+                    </button>
+                    <button type="button" class="login-btn" id="signupBtn" style="background: #8A2BE2; margin-top: 10px; flex: 1;">
+                        <span class="lang-en">Sign Up</span><span class="lang-bn">সাইন আপ</span>
+                    </button>
+                </div>
+                
+                <button type="button" class="login-btn" id="logoutBtn" style="display:none; background:#888; margin-top:10px; width:100%;">
+                    <span class="lang-en">Logout</span><span class="lang-bn">লগআউট</span>
+                </button>
+            </form>
+
+            <div class="social-login">
+                <p style="font-size: 14px; color: #888;">
+                    <span class="lang-en">Or continue with</span><span class="lang-bn">অথবা এর সাথে চালিয়ে যান</span>
+                </p>
+                <div class="social-icons">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt="Facebook">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/X_logo_2023_original.svg" alt="X">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Import the official Supabase JS Client Client Engine via ES Modules CDN
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+
+        // Securely embedding your unique database connection parameters
+        const SUPABASE_URL = "https://eaydlxssixcmldumhynv.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVheWRseHNzaXhjbWxkdW1oeW52Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0Mzg5MjAsImV4cCI6MjA5NzAxNDkyMH0.DSPy_iSa8gr8zohteac08B6qexv5Nr4abmOn96k5BBg";
+
+        // Initialize connection
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Bind language selection to window scope so the HTML button can read it
+        window.toggleLanguage = function() {
+            const isEnglish = document.querySelector('.lang-bn').style.display !== 'inline';
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isEnglish ? 'none' : 'inline');
+            document.querySelectorAll('.lang-bn').forEach(el => el.style.display = isEnglish ? 'inline' : 'none');
+            
+            const uInput = document.getElementById('username');
+            const eInput = document.getElementById('email');
+
+            if (isEnglish) {
+                if(uInput) uInput.placeholder = "আপনার নাম লিখুন";
+                eInput.placeholder = "explorer@travel.com";
+            } else {
+                if(uInput) uInput.placeholder = "Enter your name";
+                eInput.placeholder = "explorer@travel.com";
+            }
+            evaluateAuthState();
+        }
+
+        // Check if a valid session is already saved on page initialization
+        async function evaluateAuthState() {
+            const { data: { session } } = await supabase.auth.getSession();
+            if(session) {
+                // If user metadata has a name, use it; otherwise use email prefix
+                const displayName = session.user.user_metadata.username || session.user.email;
+                displayWelcome(displayName);
+            } else {
+                resetToAuthForm();
+            }
+        }
+
+        function displayWelcome(name){
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+            document.getElementById('form-title').innerHTML = isBN ? `হ্যালো, ${name}!` : `Hello, ${name}!`;
+            document.getElementById('form-sub').innerHTML = isBN ? "আপনার পরবর্তী অভিযানের জন্য প্রস্তুত?" : "Ready for your next adventure?";
+            document.getElementById('hero-text').innerHTML = isBN ? "আবার স্বাগতম" : "WELCOME BACK";
+            
+            // Hide registration form segments and expose logout option
+            document.getElementById('authActions').style.display = "none";
+            document.getElementById('usernameGroup').style.display = "none";
+            document.getElementById('logoutBtn').style.display = "block";
+        }
+
+        function resetToAuthForm() {
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+            document.getElementById('form-title').innerHTML = isBN ? "স্বাগতম" : "Welcome Back";
+            document.getElementById('form-sub').innerHTML = isBN ? "আপনার সংরক্ষিত ট্রিপ এবং ভ্রমণ পছন্দগুলো অ্যাক্সেস করতে লগ ইন করুন।" : "Log in to access your saved trips and travel preferences.";
+            document.getElementById('hero-text').innerHTML = isBN ? "অভিযান অপেক্ষা করছে" : "ADVENTURE AWAITS";
+            
+            document.getElementById('authActions').style.display = "flex";
+            document.getElementById('usernameGroup').style.display = "block";
+            document.getElementById('logoutBtn').style.display = "none";
+        }
+
+        // Registering a brand new traveler profiles
+        async function handleSignUp() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const username = document.getElementById('username').value;
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+
+            if(!email || !password || !username) {
+                alert(isBN ? "অনুগ্রহ করে সব ঘর পূরণ করুন" : "Please fill all fields for Sign Up");
+                return;
+            }
+
+            // Register account and pass the username into custom user_metadata profiles
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: { data: { username: username } }
+            });
+
+            if (error) {
+                alert("Error: " + error.message);
+            } else {
+                alert(isBN ? "নিবন্ধন সফল! আপনার অ্যাকাউন্ট সক্রিয় করা হয়েছে।" : "Registration successful! Welcome to the platform.");
+                evaluateAuthState();
+            }
+        }
+
+        // Logging into an existing profile
+        async function handleLogIn() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+
+            if(!email || !password) {
+                alert(isBN ? "অনুগ্রহ করে ইমেল এবং পাসওয়ার্ড পূরণ করুন" : "Please fill email and password fields");
+                return;
+            }
+
+            const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+            if (error) {
+                alert("Authentication Failed: " + error.message);
+            } else {
+                alert(isBN ? "লগইন সফল!" : "Login successful!");
+                evaluateAuthState();
+            }
+        }
+
+        async function handleLogout() {
+            await supabase.auth.signOut();
+            location.reload();
+        }
+
+        // Attach modern event listeners to the action buttons
+        document.getElementById('signupBtn').addEventListener('click', handleSignUp);
+        document.getElementById('loginBtn').addEventListener('click', handleLogIn);
+        document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+        
+        // Execute safety check when page completes execution loop
+        window.addEventListener('DOMContentLoaded', evaluateAuthState);
+    </script>
+
+</body>
+</html>

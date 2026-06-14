@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us - Travel Assistant</title>
+    <style>
+        * {box-sizing: border-box;}
+        body {font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f0f0; color: #333;}
+        header {background: white; padding-bottom: 5px;}
+        h1 {color: #FF0000; font-size: 38px; text-align: center; padding-top: 15px; margin-bottom: 10px;}
+        .nav-menu {list-style: none; padding: 0; text-align: center; background-color: #dddddd; padding-bottom: 10px; margin: 0;}
+        .nav-menu li {display: inline-block; margin: 0 8px;}
+        .nav-menu li a {text-decoration: none; color: #333; font-size: 14px; font-weight: 600;}
+        .nav-menu li a:hover, .nav-menu li a.active {color: #FF0000;}
+        hr {border: 2px solid #ccc; margin: 20px 0;}
+
+        .container {max-width: 900px; margin: 40px auto; padding: 40px; background: white; border: 2px solid #8A2BE2; box-shadow: 10px 10px 0px #0000FF; border-radius: 12px;}
+        .intro-text {font-size: 18px; line-height: 1.6; color: #444; text-align: justify;}
+        .feature-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;}
+        .feature-item {padding: 15px; border-left: 4px solid #FF0000; background: #f9f9f9;}
+        .feature-item h3 {margin: 0 0 10px 0; color: #0000FF;}
+        
+        h2 {color: #0000FF; border-bottom: 2px solid #eee; padding-bottom: 10px;}
+        footer {background-color: #333; color: white; padding: 40px 0; text-align: center; margin-top: 80px;}
+
+        .lang-bn { display: none; }
+        .lang-btn { 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            background-color: #FF0000; 
+            color: white; 
+            border: 2px solid white; 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            z-index: 1000; 
+            border-radius: 5px;
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <button class="lang-btn" onclick="toggleLanguage()">EN / বাংলা</button>
+
+    <header>
+        <h1>
+            <span class="lang-en">Our Journey & Vision</span>
+            <span class="lang-bn">আমাদের যাত্রা ও দৃষ্টিভঙ্গি</span>
+        </h1>
+    </header>
+    <hr>
+    <ul class="nav-menu">
+        <li><a href="index.html"><span class="lang-en">1. Home Page</span><span class="lang-bn">১. হোম পেজ</span></a></li>
+        <li><a href="planner.html"><span class="lang-en">2. Sign in</span><span class="lang-bn">২. সাইন ইন</span></a></li>
+        <li><a href="destination_list.html"><span class="lang-en">3. Destinations List</span><span class="lang-bn">৩. গন্তব্য তালিকা</span></a></li>
+        <li><a href="budget.html"><span class="lang-en">4. Budget Calculator</span><span class="lang-bn">৪. বাজেট ক্যালকুলেটর</span></a></li>
+        <li><a href="weather.html"><span class="lang-en">5. Weather Conditions</span><span class="lang-bn">৫. আবহাওয়ার খবর</span></a></li>
+        <li><a href="local_env.html"><span class="lang-en">6. Local Environment</span><span class="lang-bn">৬. স্থানীয় পরিবেশ</span></a></li>
+        <li><a href="culture.html"><span class="lang-en">7. Culture Guide</span><span class="lang-bn">৭. সংস্কৃতি নির্দেশিকা</span></a></li>
+        <li><a href="gallery.html"><span class="lang-en">8. Photo Gallery</span><span class="lang-bn">৮. ফটো গ্যালারি</span></a></li>
+        <li><a href="about.html" class="active" style="color: red;"><span class="lang-en">9. About Us</span><span class="lang-bn">৯. আমাদের সম্পর্কে</span></a></li>
+        <li><a href="contact.html"><span class="lang-en">10. Contact Us</span><span class="lang-bn">১০. যোগাযোগ করুন</span></a></li>
+    </ul>
+    <hr>
+
+    <div class="container">
+        <p class="intro-text">
+            <span class="lang-en">Travel isn't just about reaching a coordinate on a map; it’s about the stories we collect and the seamless experiences that make those stories possible. At <strong>Travel Assistant</strong>, we’ve built more than just a website—we’ve created a digital companion designed to take the stress out of exploration.</span>
+            <span class="lang-bn">ভ্রমণ মানে কেবল মানচিত্রের একটি স্থানাঙ্কে পৌঁছানো নয়; এটি আমাদের সংগ্রহ করা গল্প এবং সেই গল্পগুলোকে সম্ভব করে তোলা নিরবচ্ছিন্ন অভিজ্ঞতা সম্পর্কে। <strong>Travel Assistant</strong>-এ আমরা কেবল একটি ওয়েবসাইট তৈরি করিনি—আমরা একটি ডিজিটাল সঙ্গী তৈরি করেছি যা অন্বেষণ থেকে মানসিক চাপ দূর করার জন্য ডিজাইন করা হয়েছে।</span>
+        </p>
+
+        <h2>
+            <span class="lang-en">What We Do</span>
+            <span class="lang-bn">আমরা যা করি</span>
+        </h2>
+        <p class="intro-text">
+            <span class="lang-en">Operating out of VIT Vellore, our platform serves as a centralized hub for modern explorers. We bridge the gap between "dreaming of a trip" and "stepping onto the plane" by providing real-time data and logical planning tools.</span>
+            <span class="lang-bn">ভিআইটি ভেলোর থেকে পরিচালিত আমাদের প্ল্যাটফর্মটি আধুনিক অভিযাত্রীদের জন্য একটি কেন্দ্রীয় হাব হিসেবে কাজ করে। আমরা রিয়েল-টাইম ডেটা এবং যৌক্তিক পরিকল্পনা সরঞ্জাম সরবরাহ করে "ভ্রমণের স্বপ্ন দেখা" এবং "বিমানে ওঠা"-র মধ্যে ব্যবধান দূর করি।</span>
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-item">
+                <h3><span class="lang-en">Smart Planning</span><span class="lang-bn">স্মার্ট পরিকল্পনা</span></h3>
+                <p>
+                    <span class="lang-en">Tailored itineraries that adapt to your specific preferences, from quiet nature retreats to bustling city centers.</span>
+                    <span class="lang-bn">আপনার নির্দিষ্ট পছন্দ অনুযায়ী তৈরি ভ্রমণ পরিকল্পনা, যা শান্ত প্রকৃতি থেকে ব্যস্ত শহরের কেন্দ্র পর্যন্ত মানিয়ে নেয়।</span>
+                </p>
+            </div>
+            <div class="feature-item">
+                <h3><span class="lang-en">Budget Precision</span><span class="lang-bn">সঠিক বাজেট</span></h3>
+                <p>
+                    <span class="lang-en">An integrated calculator that helps you manage expenses so you can focus on the view, not the bill.</span>
+                    <span class="lang-bn">একটি সমন্বিত ক্যালকুলেটর যা আপনাকে খরচ পরিচালনা করতে সহায়তা করে যাতে আপনি বিলের দিকে নয়, দৃশ্যের দিকে মনোনিবেশ করতে পারেন।</span>
+                </p>
+            </div>
+            <div class="feature-item">
+                <h3><span class="lang-en">Cultural Literacy</span><span class="lang-bn">সাংস্কৃতিক জ্ঞান</span></h3>
+                <p>
+                    <span class="lang-en">We believe in respectful travel. Our guides ensure you arrive informed about local customs and traditions.</span>
+                    <span class="lang-bn">আমরা সম্মানজনক ভ্রমণে বিশ্বাস করি। আমাদের নির্দেশিকা নিশ্চিত করে যে আপনি স্থানীয় রীতিনীতি এবং ঐতিহ্য সম্পর্কে অবগত হয়ে সেখানে পৌঁছান।</span>
+                </p>
+            </div>
+            <div class="feature-item">
+                <h3><span class="lang-en">Environmental Awareness</span><span class="lang-bn">পরিবেশগত সচেতনতা</span></h3>
+                <p>
+                    <span class="lang-en">Stay ahead of the curve with detailed weather and local environmental insights before you pack your bags.</span>
+                    <span class="lang-bn">ব্যাগ গুছানোর আগেই বিস্তারিত আবহাওয়া এবং স্থানীয় পরিবেশগত অন্তর্দৃষ্টির সাথে অন্যদের থেকে এগিয়ে থাকুন।</span>
+                </p>
+            </div>
+        </div>
+        <h2>
+            <span class="lang-en">Our Commitment to You</span>
+            <span class="lang-bn">আপনার প্রতি আমাদের অঙ্গীকার</span>
+        </h2>
+        <p class="intro-text">
+            <span class="lang-en">We strive to keep our users happy by prioritizing <strong>clarity and reliability</strong>. Every tool on this site is built to be intuitive, ensuring that you spend less time navigating our interface and more time navigating the world. Your feedback drives our updates, making this a truly community-led travel experience.</span>
+            <span class="lang-bn">আমরা <strong>স্পষ্টতা এবং নির্ভরযোগ্যতাকে</strong> অগ্রাধিকার দিয়ে আমাদের ব্যবহারকারীদের খুশি রাখার চেষ্টা করি। এই সাইটের প্রতিটি সরঞ্জাম সহজবোধ্য করার জন্য তৈরি করা হয়েছে, যাতে আপনি আমাদের ইন্টারফেস নেভিগেট করতে কম সময় ব্যয় করেন এবং বিশ্ব ভ্রমণে বেশি সময় দেন। আপনার প্রতিক্রিয়া আমাদের আপডেটগুলোকে অনুপ্রাণিত করে, যা এটিকে সত্যিকারের একটি সম্প্রদায়-চালিত ভ্রমণের অভিজ্ঞতা করে তোলে।</span>
+        </p>
+    </div>
+    <footer>
+        <p>&copy; 2026 Travel Assistant. Project by Asmin Sinha. VIT Vellore Edition.</p>
+    </footer>
+
+    <script>
+        function toggleLanguage() {
+            const isEnglish = document.querySelector('.lang-bn').style.display !== 'inline';
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isEnglish ? 'none' : 'inline');
+            document.querySelectorAll('.lang-bn').forEach(el => el.style.display = isEnglish ? 'inline' : 'none');
+        }
+    </script>
+</body>
+</html>

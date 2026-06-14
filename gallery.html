@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Global Gallery - All Destinations</title>
+    <style>
+        :root {--brand-red: #FF0000; --brand-blue: #0000FF; --bg-gray: #f4f4f4;}
+        * {box-sizing: border-box;}
+        body {font-family: Arial, sans-serif; margin: 0; background-color: var(--bg-gray); color: #333;}
+        
+        header {background: white; padding: 25px 0; text-align: center; border-bottom: 3px solid var(--brand-red);}
+        h1 {color: var(--brand-red); font-size: 38px; margin: 0; letter-spacing: 2px;}
+        
+        .nav-menu {list-style: none; padding: 10px 0; text-align: center; background-color: #dddddd; margin: 0;}
+        .nav-menu li {display: inline-block; margin: 0 12px;}
+        .nav-menu li a {text-decoration: none; color: #333; font-weight: 600; font-size: 14px;}
+        .nav-menu li a:hover, .nav-menu li a.active {color: var(--brand-red);}
+
+        .gallery-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px; 
+            width: 92%; 
+            margin: 40px auto;
+        }
+
+        .image-card {
+            background: white; 
+            border: 1px solid #ccc; 
+            padding: 10px;
+            box-shadow: 6px 6px 0px var(--brand-blue);
+            transition: 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .image-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 8px 8px 0px var(--brand-red);
+        }
+
+        .image-card img {
+            width: 100%; 
+            height: 220px; 
+            object-fit: cover; 
+            display: block;
+            border: 1px solid #eee;
+        }
+        
+        .location-label {
+            padding: 12px 5px 5px 5px; 
+            text-align: center; 
+            font-weight: bold; 
+            color: #333;
+            font-size: 16px;
+            border-top: 1px dashed #ddd;
+            margin-top: 10px;
+        }
+
+        .zoom-overlay {
+            display: none; position: fixed; z-index: 9999; top: 0; left: 0; 
+            width: 100%; height: 100%; background: rgba(0,0,0,0.9); 
+            justify-content: center; align-items: center; cursor: zoom-out;
+        }
+        .zoom-overlay img {max-width: 90%; max-height: 85%; border: 5px solid white; border-radius: 4px;}
+
+        footer {background: #333; color: white; padding: 30px; text-align: center; margin-top: 50px;}
+
+        .lang-bn { display: none; }
+        .lang-btn { 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            background-color: var(--brand-red); 
+            color: white; 
+            border: 2px solid white; 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            z-index: 10000; 
+            border-radius: 5px;
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+
+    <button class="lang-btn" onclick="toggleLanguage()">EN / বাংলা</button>
+
+    <header>
+        <h1>
+            <span class="lang-en">Destination Highlights</span>
+            <span class="lang-bn">গন্তব্য হাইলাইটস</span>
+        </h1>
+    </header>
+
+    <ul class="nav-menu">
+        <li><a href="index.html"><span class="lang-en">1. Home</span><span class="lang-bn">১. হোম</span></a></li>
+        <li><a href="planner.html"><span class="lang-en">2. Sign in</span><span class="lang-bn">২. সাইন ইন</span></a></li>
+        <li><a href="destination_list.html"><span class="lang-en">3. Destinations List</span><span class="lang-bn">৩. গন্তব্য তালিকা</span></a></li>
+        <li><a href="budget.html"><span class="lang-en">4. Budget Planner</span><span class="lang-bn">৪. বাজেট প্ল্যানার</span></a></li>
+        <li><a href="weather.html"><span class="lang-en">5. Weather Conditions</span><span class="lang-bn">৫. আবহাওয়ার খবর</span></a></li>
+        <li><a href="local_env.html"><span class="lang-en">6. Local Environment</span><span class="lang-bn">৬. স্থানীয় পরিবেশ</span></a></li>
+        <li><a href="culture.html"><span class="lang-en">7. Culture Guide</span><span class="lang-bn">৭. সংস্কৃতি নির্দেশিকা</span></a></li>
+        <li><a href="gallery.html" style="color:red"><span class="lang-en">8. Photo Gallery</span><span class="lang-bn">৮. ফটো গ্যালারি</span></a></li>
+        <li><a href="about.html"><span class="lang-en">9. About Us</span><span class="lang-bn">৯. আমাদের সম্পর্কে</span></a></li>
+        <li><a href="contact.html"><span class="lang-en">10. Contact Us</span><span class="lang-bn">১০. যোগাযোগ করুন</span></a></li>
+    </ul>
+
+    <div class="gallery-grid" id="standaloneGrid"></div>
+
+    <div id="zoomBox" class="zoom-overlay" onclick="this.style.display='none'">
+        <img id="zoomImg" src="">
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Travel Assistant | VIT Vellore Project by Asmin Sinha</p>
+    </footer>
+
+    <script>
+        const rawData = [
+            {en: 'Kyoto, Japan', bn: 'কিওটো, জাপান', links: ['https://blog.japanwondertravel.com/wp-content/uploads/2021/03/kyoto-2276247_1920.jpg', 'https://cdn.shopify.com/s/files/1/0179/4388/7926/articles/pexels-satoshi-hirayama-2890017_e2050080-be04-479a-8f27-e3733f247736.png?v=1754055391&width=640&height=427&crop=center', 'https://afar.brightspotcdn.com/dims4/default/4680505/2147483647/strip/true/crop/3298x1750+101+0/resize/1440x764!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F0b%2Fa0%2F918cf0cd470ba0680e69a8683b76%2Ftravel-guides-kyoto-calin-stan-unsplash.jpg']},
+            {en: 'Rome, Italy', bn: 'রোম, ইতালি', links: ['https://media.cntraveler.com/photos/5413099217e4b1f634ef0183/master/pass/square-trastevere-rome-italy.jpg', 'https://media.timeout.com/images/105171647/image.jpg', 'https://media.istockphoto.com/id/891284194/photo/pasta-pizza-and-homemade-food-arrangement-in-a-restaurant-rome.jpg?s=612x612&w=0&k=20&c=w9dYWN9kqLixeJcN4OmTP4FCSMY4uh31nrXklBqIngw=']},
+            {en: 'Bali, Indonesia', bn: 'বালি, ইন্দোনেশিয়া', links: ['https://www.outlooktravelmag.com/media/bali-1-1679062958.profileImage.2x-1536x884.webp', 'https://media.istockphoto.com/id/1284142814/photo/balinese-rijsttafel-with-sate-lilit-pork-satay-gedang-mekuah-chicken-tum-fried-shrimp.jpg?s=612x612&w=0&k=20&c=eKpS6taK7-81m7qvKx-DBt4znb4VzKVfk_MEnRk5LHY=', 'https://media2.thrillophilia.com/images/photos/000/106/267/original/1530258837_shutterstock_725111986.jpg?w=753&h=450&dpr=1.5']},
+            {en: 'Scottish Highlands', bn: 'স্কটিশ হাইল্যান্ডস', links: ['https://www.inspiringtravelscotland.com/wp-content/uploads/2019/08/Pap-of-Glencoe-Scottish-Highlands.png', 'https://images.stockcake.com/public/1/f/c/1fcdbaa2-ff0b-4e4e-a19f-1ef4aceabf6a_large/', 'https://www.inspiringtravelscotland.com/wp-content/uploads/2017/12/t-banner.jpg']},
+            {en: 'St. Petersburg, Russia', bn: 'সেন্ট পিটার্সবার্গ, রাশিয়া', links: ['https://wallpapers.com/images/hd/aesthetic-st-petersburg-cathedral-3n7vb2wf2u5l81m5.jpg', 'https://hblimg.mmtcdn.com/content/hubble/img/st_petersburg/mmt/activities/t_ufs/m_activities_st_petersburg_winter_palace_l_380_570.jpg', 'https://www.visitrussia.com/assets/thumbnails/9f/9f4e60b029156460a99076f12f941884.jpg']},
+            {en: 'Tokyo, Japan', bn: 'টোকিও, জাপান', links: ['https://res.cloudinary.com/jnto/image/upload/w_1080,h_720,c_fill,f_auto,fl_lossy,q_60/v1/media/filer_public/8b/e0/8be0bf94-fce1-4a77-a31b-9cee7bf19a16/20160422_hakodate_1778_l_bgkldl', 'https://media.istockphoto.com/id/1365977387/photo/ramen-with-steaming-sizzle.jpg?s=612x612&w=0&k=20&c=8-Dij3YocgfVa2kj37msXT_iqzIgbqq0Ta3c1G4_-A0=', 'https://travelnation.co.uk/sites/default/files/900x600-japan-hokkaido-shikisei-hill-biei.jpg']},
+            {en: 'Paris, France', bn: 'প্যারিস, ফ্রান্স', links: ['https://www.theartofgallivanting.com/web/images/destinations/europe/france/paris/about/Paris-About-1000.jpg', 'https://media.istockphoto.com/id/1403617423/photo/young-woman-tourist-in-sun-hat-and-white-dress-standing-in-front-of-eiffel-tower-in-paris-at.jpg?s=612x612&w=0&k=20&c=5M4C_uB1F7HVhLG1Z82yn3uthqAU_arGvpJiNO88bhg=', 'https://www.envoyage.com/sites/default/files/styles/full_size/public/Dest_Paris_Landing.jpg?itok=y9V2vJXd']},
+            {en: 'Seville, Spain', bn: 'সেভিল, স্পেন', links: ['https://www.reuters.com/resizer/v2/https%3A%2F%2Farchive-images.prod.global.a201836.reutersmedia.net%2F2016%2F04%2F06%2F2016-04-06T020619Z_2291_GF10000362417_RTRMADP_0_SPAIN-CULTURE.JPG?auth=ea20794042fba7b205cf3ead9ca48d377ebb9b989de6f7808de8d54a3db53863&width=1920&quality=80', 'https://www.annum-munir.com/hubfs/Images/Adventure/Seville/muslim-travel-guide-Seville-Spain.jpg', 'https://media.istockphoto.com/id/1001413008/photo/young-women-dance-flamenco-on-plaza-de-espana-in-seville-spain.jpg?s=612x612&w=0&k=20&c=MaO_XwI3KmD6WvEsoHPD00_ZRHPueDOz5tXoaYdQqck=']},
+            {en: 'Cancun, Mexico', bn: 'কানকুন, মেক্সিকো', links: ['https://www.shutterstock.com/image-photo/cancun-quintana-roo-mexico-jan-600nw-2572924049.jpg', 'https://expertvagadvant.com/wp-content/uploads/cancun-things-to-do-guide.jpg', 'https://i2.pickpik.com/photos/653/966/501/xcaret-cancun-mexico-vacation-e270c1c0d398909ff04542e6b9035499.jpg']},
+            {en: 'Phuket, Thailand', bn: 'ফুকেট, থাইল্যান্ড', links: ['https://acko-cms.ackoassets.com/Places_to_visit_in_Phuket_53347e9808.png', 'https://www.travelonline.com/phuket/culture-and-history/dance-thailand-dance-thailand-culture-86525-banner.jpg', 'https://media1.thrillophilia.com/filestore/wgvrkd07n7lln0ozmovzmebemcah_Temples_In_Phuket_fae9d3afca.jpg?w=400&dpr=2']},
+            {en: 'Rio De Janeiro', bn: 'রিও ডি জেনেইরো', links: ['https://www.datocms-assets.com/34574/1654715173-1.jpg?auto=format&fit=max&w=1200', 'https://www.touropia.com/gfx/b/2017/05/espanola_way_miami-1.jpg', 'https://media.timeout.com/images/106127659/750/562/image.jpg']},
+            {en: 'Fiji Islands', bn: 'ফিজি দ্বীপপুঞ্জ', links: ['https://media2.thrillophilia.com/images/photos/000/347/502/original/1598510542_shutterstock_1133695913.jpg?w=753&h=450&dpr=1.5', 'https://eatdrinkandbekerry.net/wp-content/uploads/2022/01/Westin-Kitchen-Grill-Dining.jpg', 'https://media2.thrillophilia.com/images/photos/000/347/541/original/1598513371_shutterstock_1086033926.jpg?w=753&h=450&dpr=1.5']},
+            {en: 'Maldives', bn: 'মালদ্বীপ', links: ['https://www.gokitetours.com/wp-content/uploads/2024/09/Best-Places-to-Visit-in-Male-Maldives-1200x675.webp', 'https://img.traveltriangle.com/blog/wp-content/uploads/2020/01/Places-To-Visit-In-Maldives_11th-jun1.jpg', 'https://www.maldives.com/_next/image?url=https%3A%2F%2Fmaldives.com%2Ffehurihi%2Fuploads%2FMaldives_Bodu_Beru_Dance_ebefae71af.jpg&w=3840&q=75']},
+            {en: 'Miami, USA', bn: 'মায়ামি, মার্কিন যুক্তরাষ্ট্র', links: ['https://www.datocms-assets.com/34574/1654715173-1.jpg?auto=format&fit=max&w=1200', 'https://www.touropia.com/gfx/b/2017/05/espanola_way_miami-1.jpg', 'https://media.timeout.com/images/106127659/750/562/image.jpg']},
+            {en: 'Amsterdam, Netherlands', bn: 'অ্যামস্টারডাম, নেদারল্যান্ডস', links: ['https://www.outlooktravelmag.com/media/amsterdam-1-1679061661.profileImage.2x-1536x884.webp', 'https://cdn1.matadornetwork.com/blogs/1/2019/11/self-portrait-of-Vincent-Van-Gog-1200x805.jpg', 'https://www.goindigo.in/content/dam/s6web/in/en/assets/Destinations/international/amsterdam/no%20credit%20amster.png']},
+            {en: 'Queenstown, NZ', bn: 'কুইন্সটাউন, নিউজিল্যান্ড', links: ['https://upload.wikimedia.org/wikipedia/commons/c/c9/Queenstown_1_%288168013172%29.jpg', 'https://i.cdn.newsbytesapp.com/images/28720721710802056.jpeg', 'https://www.newzealand.com/assets/Tourism-NZ/Queenstown/img-1536052373-8698-8672-3696645585_340259a696_o__aWxvdmVrZWxseQo_FocalPointCropWzQzMCw2MzAsNDYsNjYsNzUsImpwZyIsNjUsMi41XQ.jpg']},
+            {en: 'Banff, Canada', bn: 'ব্যানফ, কানাডা', links: ['https://www.rvcj.com/wp-content/uploads/2024/03/6-Banff.jpg', 'https://media.istockphoto.com/id/514773355/photo/landscape-sunset-view-of-morain-lake-and-mountain-range.jpg?s=612x612&w=0&k=20&c=cgoEjmz16_8XqglLR-BprRBnT8s9glyLJBJXoTYuJmM=', 'https://media.istockphoto.com/id/1408749014/photo/sunrise-clouds-over-a-mountain-road-through-the-town-of-banff.jpg?s=612x612&w=0&k=20&c=58-GDBLM6hvbq-qXbFsilmcJUj5KYqf2hzGopXW8CL4=']}
+        ];
+
+        const grid = document.getElementById('standaloneGrid');
+
+        function renderGallery() {
+            grid.innerHTML = '';
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+            rawData.forEach(loc => {
+                loc.links.forEach(url => {
+                    const card = document.createElement('div');
+                    card.className = 'image-card';
+                    card.onclick = () => {
+                        document.getElementById('zoomImg').src = url;
+                        document.getElementById('zoomBox').style.display = 'flex';
+                    };
+                    card.innerHTML = `
+                        <img src="${url}" alt="${isBN ? loc.bn : loc.en}">
+                        <div class="location-label">${isBN ? loc.bn : loc.en}</div>
+                    `;
+                    grid.appendChild(card);
+                });
+            });
+        }
+
+        function toggleLanguage() {
+            const isEnglish = document.querySelector('.lang-bn').style.display !== 'inline';
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isEnglish ? 'none' : 'inline');
+            document.querySelectorAll('.lang-bn').forEach(el => el.style.display = isEnglish ? 'inline' : 'none');
+            renderGallery();
+        }
+
+        renderGallery();
+    </script>
+</body>
+</html>

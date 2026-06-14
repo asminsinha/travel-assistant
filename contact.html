@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Travel Assistant - Contact & Feedback</title>
+    <style>
+        * {box-sizing: border-box;}
+        body {font-family: Arial,sans-serif;margin: 0;padding: 0;background-color: #f0f0f0;color: #333;overflow-x: hidden;}
+        header {background: white;padding-bottom: 5px;}
+        h1 {color: #FF0000;font-size: 38px;text-align: center;padding-top: 15px;margin-bottom: 10px;}
+        .nav-menu {list-style: none;padding: 0;text-align: center;background-color: #dddddd;padding-bottom: 10px;margin: 0;}
+        .nav-menu li {display: inline-block;margin: 0 8px;}
+        .nav-menu li a {text-decoration: none;color: #333;font-size: 14px;font-weight: 600;transition: color 0.3s;}
+        .nav-menu li a:hover, .nav-menu li a.active {color: #FF0000;}
+        hr {border: 2px solid #ccc;margin: 20px 0;}
+
+        .main-wrapper {width: 90%;max-width: 1000px;margin: 40px auto;text-align: center;}
+        
+        .contact-container {display: flex;justify-content: space-between;gap: 20px;margin-bottom: 50px;}
+        .contact-card {
+            flex: 1;background: white;padding: 30px;border: 2px solid #8A2BE2;border-radius: 8px;
+            box-shadow: 6px 6px 0px #0000FF;transition: all 0.4s ease;
+        }
+        .contact-card:hover {transform: translateY(-10px);box-shadow: 10px 10px 0px #FF0000;border-color: #FF0000;}
+        .contact-card h3 {color: #0000FF;margin-top: 0;text-transform: uppercase;font-size: 16px;}
+        .contact-card p {font-size: 16px;font-weight: bold;color: #555;}
+
+        .forms-wrapper {display: flex;gap: 30px;margin-top: 40px;}
+        .form-section {
+            flex: 1;padding: 30px;background-color: #fff;border: 2px solid #999;
+            text-align: left;box-shadow: 8px 8px 0px #8A2BE2;border-radius: 12px;
+        }
+        .form-section h2 {color: #0000FF;text-align: center;margin-bottom: 20px;font-size: 22px;}
+        .form-section label {font-weight: bold;color: #333;display: block;margin-top: 10px;}
+        .form-section input, .form-section textarea, .form-section select {
+            width: 100%;padding: 12px;margin: 8px 0 15px 0;border: 2px solid #ccc;border-radius: 5px;font-size: 15px;
+        }
+        .form-section input:focus, .form-section textarea:focus {outline: none;border-color: #FF0000;}
+
+        .btn-action {
+            background-color: #0000FF;border: none;border-radius: 8px;height: 50px;width: 100%;
+            cursor: pointer;color: white;font-size: 16px;font-weight: bold;text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        .btn-action:hover {background-color: #FF0000;transform: scale(1.02);box-shadow: 0px 5px 15px rgba(255,0,0,0.3);}
+
+        #feedback-display {margin-top: 40px;background: #eee;padding: 20px;border-radius: 10px;text-align: left;}
+        .feedback-item {background: white;padding: 15px;margin-bottom: 10px;border-left: 5px solid #0000FF;border-radius: 4px;}
+
+        footer {background-color: #333;color: white;padding: 40px 0;text-align: center;margin-top: 80px;}
+        
+        @media (max-width: 800px) {
+            .contact-container, .forms-wrapper { flex-direction: column; }
+        }
+
+        .lang-bn { display: none; }
+        .lang-btn { 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            background-color: #FF0000; 
+            color: white; 
+            border: 2px solid white; 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            z-index: 1000; 
+            border-radius: 5px;
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <button class="lang-btn" onclick="toggleLanguage()">EN / বাংলা</button>
+
+    <header>
+        <h1>
+            <span class="lang-en">Connect With Us</span>
+            <span class="lang-bn">আমাদের সাথে যোগাযোগ করুন</span>
+        </h1>
+        <p style="text-align: center;font-style: italic;color: #555;">
+            <span class="lang-en">Have questions? Our team at VIT Vellore is here to help!</span>
+            <span class="lang-bn">প্রশ্ন আছে? ভিআইটি ভেলোর-এ আমাদের দল সাহায্য করতে এখানে আছে!</span>
+        </p>
+    </header>
+
+    <hr>
+    <ul class="nav-menu">
+        <li><a href="index.html"><span class="lang-en">1. Home Page</span><span class="lang-bn">১. হোম পেজ</span></a></li>
+        <li><a href="planner.html"><span class="lang-en">2. Sign in</span><span class="lang-bn">২. সাইন ইন</span></a></li>
+        <li><a href="destination_list.html"><span class="lang-en">3. Destinations List</span><span class="lang-bn">৩. গন্তব্য তালিকা</span></a></li>
+        <li><a href="budget.html"><span class="lang-en">4. Budget Calculator</span><span class="lang-bn">৪. বাজেট ক্যালকুলেটর</span></a></li>
+        <li><a href="weather.html"><span class="lang-en">5. Weather Conditions</span><span class="lang-bn">৫. আবহাওয়ার খবর</span></a></li>
+        <li><a href="local_env.html"><span class="lang-en">6. Local Environment</span><span class="lang-bn">৬. স্থানীয় পরিবেশ</span></a></li>
+        <li><a href="culture.html"><span class="lang-en">7. Culture Guide</span><span class="lang-bn">৭. সংস্কৃতি নির্দেশিকা</span></a></li>
+        <li><a href="gallery.html"><span class="lang-en">8. Photo Gallery</span><span class="lang-bn">৮. ফটো গ্যালারি</span></a></li>
+        <li><a href="about.html"><span class="lang-en">9. About Us</span><span class="lang-bn">৯. আমাদের সম্পর্কে</span></a></li>
+        <li><a href="contact.html" class="active" style="color: red;"><span class="lang-en">10. Contact Us</span><span class="lang-bn">১০. যোগাযোগ করুন</span></a></li>
+    </ul>
+    <hr>
+
+    <div class="main-wrapper">
+        <div class="contact-container">
+            <div class="contact-card">
+                <h3><span class="lang-en">Lead Explorer</span><span class="lang-bn">প্রধান এক্সপ্লোরার</span></h3>
+                <p>Asmin Sinha</p>
+            </div>
+            <div class="contact-card">
+                <h3><span class="lang-en">Headquarters</span><span class="lang-bn">সদর দপ্তর</span></h3>
+                <p><span class="lang-en">VIT, Vellore, Tamil Nadu</span><span class="lang-bn">ভিআইটি, ভেলোর, তামিলনাড়ু</span></p>
+            </div>
+            <div class="contact-card">
+                <h3><span class="lang-en">Email Us</span><span class="lang-bn">আমাদের ইমেল করুন</span></h3>
+                <p style="color: #8A2BE2;">asmin.sinha2005@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="forms-wrapper">
+            <div class="form-section">
+                <h2><span class="lang-en">Send a Message</span><span class="lang-bn">একটি বার্তা পাঠান</span></h2>
+                <form id="contactForm">
+                    <label><span class="lang-en">Full Name</span><span class="lang-bn">পুরো নাম</span></label>
+                    <input type="text" id="contactName" placeholder="Enter name" required>
+                    <label><span class="lang-en">Email Address</span><span class="lang-bn">ইমেল ঠিকানা</span></label>
+                    <input type="email" id="contactEmail" placeholder="email@example.com" required>
+                    <label><span class="lang-en">Subject</span><span class="lang-bn">বিষয়</span></label>
+                    <input type="text" id="contactSubject" placeholder="Trip Inquiry">
+                    <button type="submit" class="btn-action">
+                        <span class="lang-en">Send Request</span><span class="lang-bn">অনুরোধ পাঠান</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="form-section" style="box-shadow: 8px 8px 0px #0000FF;">
+                <h2><span class="lang-en">User Feedback</span><span class="lang-bn">ব্যবহারকারীর মতামত</span></h2>
+                <form id="feedbackForm">
+                    <label><span class="lang-en">Experience Rating</span><span class="lang-bn">অভিজ্ঞতা রেটিং</span></label>
+                    <select id="rating">
+                        <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                        <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                        <option value="3">⭐⭐⭐ - Average</option>
+                        <option value="2">⭐⭐ - Poor</option>
+                    </select>
+                    <label><span class="lang-en">Your Feedback</span><span class="lang-bn">আপনার মতামত</span></label>
+                    <textarea id="feedbackText" rows="4" placeholder="How can we improve our planning tool?" required></textarea>
+                    <button type="submit" class="btn-action" style="background-color: #8A2BE2;">
+                        <span class="lang-en">Submit Feedback</span><span class="lang-bn">মতামত জমা দিন</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="feedback-display">
+            <h3 style="color: #333;margin-top:0;">
+                <span class="lang-en">Recent Activity for Signed-in User</span>
+                <span class="lang-bn">সাইন-ইন করা ব্যবহারকারীর সাম্প্রতিক কার্যকলাপ</span>
+            </h3>
+            <div id="feedbackList">
+                <p style="color: #777;"><span class="lang-en">No feedback history yet.</span><span class="lang-bn">এখনও কোনো মতামতের ইতিহাস নেই।</span></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Travel Assistant. Designed for high-impact travel planning.</p>
+        <p style="font-size: 11px;opacity: 0.7;">Project by Asmin Sinha. VIT Vellore Edition.</p>
+    </footer>
+
+    <script type="module">
+        // Import the official Supabase JS Client Engine via ES Modules CDN
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+
+        // Secure database connection configuration parameters
+        const SUPABASE_URL = "https://eaydlxssixcmldumhynv.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVheWRseHNzaXhjbWxkdW1oeW52Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0Mzg5MjAsImV4cCI6MjA5NzAxNDkyMH0.DSPy_iSa8gr8zohteac08B6qexv5Nr4abmOn96k5BBg";
+
+        // Initialize live cloud connection
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const feedbackForm = document.getElementById('feedbackForm');
+        const feedbackList = document.getElementById('feedbackList');
+        const contactForm = document.getElementById('contactForm');
+
+        // Global variable to capture and track active session references 
+        let currentUserSession = null;
+
+        // Bind language function to window scope so the HTML button element can invoke it
+        window.toggleLanguage = function() {
+            const isEnglish = document.querySelector('.lang-bn').style.display !== 'inline';
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isEnglish ? 'none' : 'inline');
+            document.querySelectorAll('.lang-bn').forEach(el => el.style.display = isEnglish ? 'inline' : 'none');
+            
+            const nameInput = document.getElementById('contactName');
+            const subInput = document.getElementById('contactSubject');
+            const feedInput = document.getElementById('feedbackText');
+            const ratingSelect = document.getElementById('rating');
+
+            if (isEnglish) {
+                if(nameInput) nameInput.placeholder = "নাম লিখুন";
+                if(subInput) subInput.placeholder = "ভ্রমণ অনুসন্ধান";
+                if(feedInput) feedInput.placeholder = "আমরা কীভাবে আমাদের পরিকল্পনা সরঞ্জামটি উন্নত করতে পারি?";
+                ratingSelect.options[0].text = "⭐⭐⭐⭐⭐ - চমৎকার";
+                ratingSelect.options[1].text = "⭐⭐⭐⭐ - খুব ভালো";
+                ratingSelect.options[2].text = "⭐⭐⭐ - গড়";
+                ratingSelect.options[3].text = "⭐⭐ - খারাপ";
+            } else {
+                if(nameInput) nameInput.placeholder = "Enter name";
+                if(subInput) subInput.placeholder = "Trip Inquiry";
+                if(feedInput) feedInput.placeholder = "How can we improve our planning tool?";
+                ratingSelect.options[0].text = "⭐⭐⭐⭐⭐ - Excellent";
+                ratingSelect.options[1].text = "⭐⭐⭐⭐ - Very Good";
+                ratingSelect.options[2].text = "⭐⭐⭐ - Average";
+                ratingSelect.options[3].text = "⭐⭐ - Poor";
+            }
+            loadFeedback();
+        }
+
+        // Check auth status and collect real-time database records
+        async function initializeFormEngine() {
+            const { data: { session } } = await supabase.auth.getSession();
+            currentUserSession = session;
+            loadFeedback();
+        }
+
+        // Fetch user feedback records from Postgres matching current session UID
+        async function loadFeedback(){
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+
+            // Guard clause: Prompt to sign in if no token session exists
+            if (!currentUserSession) {
+                feedbackList.innerHTML = isBN ? 
+                    '<p style="color: #FF0000; font-weight: bold;">ইতিহাস দেখতে অনুগ্রহ করে প্রথমে সাইন ইন করুন।</p>' : 
+                    '<p style="color: #FF0000; font-weight: bold;">Please Sign In first to unlock feedback activities.</p>';
+                return;
+            }
+
+            // Fetch records sorted by most recent entry first
+            const { data: storedFeedback, error } = await supabase
+                .from('user_feedback')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error("Database query error:", error.message);
+                return;
+            }
+
+            if(storedFeedback && storedFeedback.length > 0){
+                feedbackList.innerHTML = '';
+                storedFeedback.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'feedback-item';
+                    const ratingLabel = isBN ? 'রেটিং' : 'Rating';
+                    const postedLabel = isBN ? 'পোস্ট করা হয়েছে' : 'Posted on';
+                    
+                    // Convert raw UTC timestamps into readable dates
+                    const formattedDate = new Date(item.created_at).toLocaleDateString();
+
+                    div.innerHTML = `<strong>${ratingLabel}: ${'⭐'.repeat(item.rating)}</strong><p>${item.feedback_text}</p><small>${postedLabel}: ${formattedDate}</small>`;
+                    feedbackList.appendChild(div);
+                });
+            } else {
+                feedbackList.innerHTML = isBN ? '<p style="color: #777;">এখনও কোনো মতামতের ইতিহাস নেই।</p>' : '<p style="color: #777;">No feedback history yet.</p>';
+            }
+        }
+
+        // Intercept Form Submit action and save feedback entries directly into Postgres
+        feedbackForm.addEventListener('submit', async function(e){
+            e.preventDefault();
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+
+            // Verify authentication status before attempting submission
+            if (!currentUserSession) {
+                alert(isBN ? "মতামত জমা দিতে অনুগ্রহ করে প্রথমে সাইন ইন করুন!" : "Please sign in under the registration tab before submitting feedback!");
+                return;
+            }
+
+            const rating = parseInt(document.getElementById('rating').value);
+            const text = document.getElementById('feedbackText').value;
+
+            // Write active values into custom database columns
+            const { data, error } = await supabase
+                .from('user_feedback')
+                .insert([
+                    { 
+                        user_id: currentUserSession.user.id, 
+                        rating: rating, 
+                        feedback_text: text 
+                    }
+                ]);
+
+            if (error) {
+                alert("Submission Failed: " + error.message);
+            } else {
+                alert(isBN ? 'ধন্যবাদ! আপনার মতামত আপনার ক্লাউড অ্যাকাউন্টে সংরক্ষিত হয়েছে।' : 'Thank you! Your feedback has been securely saved to your cloud profile.');
+                feedbackForm.reset();
+                loadFeedback();
+            }
+        });
+
+        // Keeping simple static mock alert logic intact for pure contact inquires
+        contactForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            const email = document.getElementById('contactEmail').value;
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+            alert(isBN ? 'অভিযান অনুরোধ পাঠানো হয়েছে! আমরা আপনার সাথে যোগাযোগ করব: ' + email : 'Expedition request sent! We will contact you at ' + email);
+            contactForm.reset();
+        });
+
+        // Fire initialization check when UI load processes complete
+        window.addEventListener('DOMContentLoaded', initializeFormEngine);
+    </script>
+    
+</body>
+</html>

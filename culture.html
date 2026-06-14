@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Culture Guide - Travel Assistant</title>
+    <style>
+        :root {--brand-red: #FF0000;--brand-blue: #0000FF;--bg-gray: #f0f0f0;--nav-bg: #dddddd;--text-dark: #333;}
+        body {font-family: Arial,sans-serif;margin: 0;background-color: var(--bg-gray);color: var(--text-dark);}
+        header {text-align: center;padding: 20px 0;}
+        h1 {color: var(--brand-red);font-size: 38px;}
+        h2 {color: var(--brand-blue);text-align: center;}
+        .nav-menu {list-style: none;padding: 10px 0;text-align: center;background-color: var(--nav-bg);margin: 0;}
+        .nav-menu li {display: inline-block;margin: 0 8px;}
+        .nav-menu li a {text-decoration: none;color: #333;font-weight: 600;font-size: 14px;}
+        .nav-menu li a:hover {color: var(--brand-red);}
+        .content-container {width: 85%;margin: 20px auto;padding: 20px;background-color: white;border: 1px solid #ccc;}
+        .filter-section {max-width: 700px;margin: 20px auto;padding: 25px;background-color: #f9f9f9;border: 1px solid #999;text-align: center;}
+        select,button {width: 80%;padding: 12px;margin: 10px 0;font-size: 16px;}
+        button {background: var(--brand-blue);color: white;border: none;cursor: pointer;font-weight: bold;}
+        .destination-card {border-left: 10px solid var(--brand-red);padding: 20px;margin-bottom: 30px;border: 1px solid #aaa;box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+        .image-gallery {display: flex;gap: 10px;margin: 15px 0;}
+        .img-wrapper {flex: 1;height: 180px;overflow: hidden;border: 1px solid #ddd;}
+        
+        /* ADDED ZOOM EFFECT BELOW */
+        .img-wrapper img {width: 100%;height: 100%;object-fit: cover;transition: transform 0.3s ease;}
+        .img-wrapper:hover img {transform: scale(1.1);cursor: pointer;}
+
+        .lang-bn { display: none; }
+        .lang-btn { 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            background-color: #FF0000; 
+            color: white; 
+            border: 2px solid white; 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            z-index: 1000; 
+            border-radius: 5px;
+            width: auto;
+            box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <button class="lang-btn" onclick="toggleLanguage()">EN / বাংলা</button>
+
+    <header>
+        <h1>
+            <span class="lang-en">Culture & Traditions Guide</span>
+            <span class="lang-bn">সংস্কৃতি এবং ঐতিহ্য নির্দেশিকা</span>
+        </h1>
+        <p style="font-style: italic;">
+            <span class="lang-en">Explore the spirit of every destination!</span>
+            <span class="lang-bn">প্রতিটি গন্তব্যের আত্মা অন্বেষণ করুন!</span>
+        </p>
+    </header>
+    <ul class="nav-menu">
+        <li><a href="index.html"><span class="lang-en">1. Home Page</span><span class="lang-bn">১. হোম পেজ</span></a></li>
+        <li><a href="planner.html"><span class="lang-en">2. Sign in</span><span class="lang-bn">২. সাইন ইন</span></a></li>
+        <li><a href="destination_list.html"><span class="lang-en">3. Destinations List</span><span class="lang-bn">৩. গন্তব্য তালিকা</span></a></li>
+        <li><a href="budget.html"><span class="lang-en">4. Budget Calculator</span><span class="lang-bn">৪. বাজেট ক্যালকুলেটর</span></a></li>
+        <li><a href="weather.html"><span class="lang-en">5. Weather Conditions</span><span class="lang-bn">৫. আবহাওয়ার খবর</span></a></li>
+        <li><a href="local_env.html"><span class="lang-en">6. Local Environment</span><span class="lang-bn">৬. স্থানীয় পরিবেশ</span></a></li>
+        <li><a href="culture.html" style="color: var(--brand-red);"><span class="lang-en">7. Culture Guide</span><span class="lang-bn">৭. সংস্কৃতি নির্দেশিকা</span></a></li>
+        <li><a href="gallery.html"><span class="lang-en">8. Photo Gallery</span><span class="lang-bn">৮. ফটো গ্যালারি</span></a></li>
+        <li><a href="about.html"><span class="lang-en">9. About Us</span><span class="lang-bn">৯. আমাদের সম্পর্কে</span></a></li>
+        <li><a href="contact.html"><span class="lang-en">10. Contact Us</span><span class="lang-bn">১০. যোগাযোগ করুন</span></a></li>
+    </ul>
+
+    <div class="content-container">
+        <h2>
+            <span class="lang-en">Cultural Experiences</span>
+            <span class="lang-bn">সাংস্কৃতিক অভিজ্ঞতা</span>
+        </h2>
+        <div class="filter-section">
+            <label>
+                <span class="lang-en">Choose a cultural theme:</span>
+                <span class="lang-bn">একটি সাংস্কৃতিক থিম চয়ন করুন:</span>
+            </label>
+            <select id="culture-select">
+                <option value="tradition">Ancient Heritage & Temples</option>
+                <option value="cuisine">Culinary Arts & Food</option>
+                <option value="arts">Performance & Festivals</option>
+                <option value="modern">Modern Lifestyle & Nightlife</option>
+            </select>
+            <button onclick="displayCulture()">
+                <span class="lang-en">Load Cultural Insights</span>
+                <span class="lang-bn">সাংস্কৃতিক অন্তর্দৃষ্টি লোড করুন</span>
+            </button>
+        </div>
+        <hr>
+        <div id="culture-results"></div>
+    </div>
+
+    <script>
+        function toggleLanguage() {
+            const isEnglish = document.querySelector('.lang-bn').style.display !== 'inline';
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = isEnglish ? 'none' : 'inline');
+            document.querySelectorAll('.lang-bn').forEach(el => el.style.display = isEnglish ? 'inline' : 'none');
+            
+            const dropdown = document.getElementById('culture-select');
+            if (isEnglish) {
+                dropdown.options[0].text = "প্রাচীন ঐতিহ্য এবং মন্দির";
+                dropdown.options[1].text = "রন্ধনশিল্প এবং খাদ্য";
+                dropdown.options[2].text = "পারফরম্যান্স এবং উত্সব";
+                dropdown.options[3].text = "আধুনিক জীবনধারা এবং নাইটলাইফ";
+            } else {
+                dropdown.options[0].text = "Ancient Heritage & Temples";
+                dropdown.options[1].text = "Culinary Arts & Food";
+                dropdown.options[2].text = "Performance & Festivals";
+                dropdown.options[3].text = "Modern Lifestyle & Nightlife";
+            }
+            displayCulture();
+        }
+
+        function card(t,d,i1,i2,i3){
+            return `<div class="destination-card"><h4>${t}</h4><div class="image-gallery"><div class="img-wrapper"><img src="${i1}"></div><div class="img-wrapper"><img src="${i2}"></div><div class="img-wrapper"><img src="${i3}"></div></div><p>${d}</p></div>`;
+        }
+
+        function displayCulture(){
+            const val=document.getElementById('culture-select').value;
+            const res=document.getElementById('culture-results');
+            const isBN = document.querySelector('.lang-bn').style.display === 'inline';
+            let h='';
+            if(val==='tradition'){
+                h+=card(isBN ? 'কিয়োটো, জাপান' : 'Kyoto,Japan', isBN ? 'চেরি ব্লসম এবং প্রাচীন জেন মন্দিরের অভিজ্ঞতা নিন।' : 'Experience cherry blossoms and ancient Zen temples.','https://blog.japanwondertravel.com/wp-content/uploads/2021/03/kyoto-2276247_1920.jpg','https://cdn.shopify.com/s/files/1/0179/4388/7926/articles/pexels-satoshi-hirayama-2890017_e2050080-be04-479a-8f27-e3733f247736.png?v=1754055391&width=640&height=427&crop=center','https://afar.brightspotcdn.com/dims4/default/4680505/2147483647/strip/true/crop/3298x1750+101+0/resize/1440x764!/quality/90/?url=https%3A%2F%2Fk3-prod-afar-media.s3.us-west-2.amazonaws.com%2Fbrightspot%2F0b%2Fa0%2F918cf0cd470ba0680e69a8683b76%2Ftravel-guides-kyoto-calin-stan-unsplash.jpg');
+                h+=card(isBN ? 'রোম, ইতালি' : 'Rome,Italy', isBN ? 'হাজার বছরের ঐতিহ্যবাহী চিরন্তন শহর।' : 'The Eternal City with thousands of years of heritage.','https://media.cntraveler.com/photos/5413099217e4b1f634ef0183/master/pass/square-trastevere-rome-italy.jpg','https://media.timeout.com/images/105171647/image.jpg','https://media.istockphoto.com/id/891284194/photo/pasta-pizza-and-homemade-food-arrangement-in-a-restaurant-rome.jpg?s=612x612&w=0&k=20&c=w9dYWN9kqLixeJcN4OmTP4FCSMY4uh31nrXklBqIngw=');
+                h+=card(isBN ? 'বালি, ইন্দোনেশিয়া' : 'Bali,Indonesia', isBN ? 'গভীর আধ্যাত্মিক আচার এবং সাংস্কৃতিক নিমজ্জন।' : 'Deeply spiritual rituals and cultural immersion.','https://www.outlooktravelmag.com/media/bali-1-1679062958.profileImage.2x-1536x884.webp','https://media.istockphoto.com/id/1284142814/photo/balinese-rijsttafel-with-sate-lilit-pork-satay-gedang-mekuah-chicken-tum-fried-shrimp.jpg?s=612x612&w=0&k=20&c=eKpS6taK7-81m7qvKx-DBt4znb4VzKVfk_MEnRk5LHY=','https://media2.thrillophilia.com/images/photos/000/106/267/original/1530258837_shutterstock_725111986.jpg?w=753&h=450&dpr=1.5');
+                h+=card(isBN ? 'স্কটিশ হাইল্যান্ডস' : 'Scottish Highlands', isBN ? 'প্রাচীন দুর্গ এবং রহস্যময় লোককাহিনী ঐতিহ্য।' : 'Ancient castles and misty folklore traditions.','https://www.inspiringtravelscotland.com/wp-content/uploads/2019/08/Pap-of-Glencoe-Scottish-Highlands.png','https://images.stockcake.com/public/1/f/c/1fcdbaa2-ff0b-4e4e-a19f-1ef4aceabf6a_large/misty-highland-piper-stockcake.jpg','https://www.inspiringtravelscotland.com/wp-content/uploads/2017/12/t-banner.jpg');
+                h+=card(isBN ? 'সেন্ট পিটার্সবার্গ, রাশিয়া' : 'St. Petersburg,Russia', isBN ? 'চমৎকার প্রাসাদ এবং সমৃদ্ধ রাজকীয় ইতিহাস।' : 'Magnificent palaces and rich imperial history.','https://wallpapers.com/images/hd/aesthetic-st-petersburg-cathedral-3n7vb2wf2u5l81m5.jpg','https://hblimg.mmtcdn.com/content/hubble/img/st_petersburg/mmt/activities/t_ufs/m_activities_st_petersburg_winter_palace_l_380_570.jpg','https://www.visitrussia.com/assets/thumbnails/9f/9f4e60b029156460a99076f12f941884.jpg');
+            }else if(val==='cuisine'){
+                h+=card(isBN ? 'টোকিও, জাপান' : 'Tokyo,Japan', isBN ? 'সুশি শিল্প এবং রন্ধনসম্পর্কীয় নির্ভুলতা।' : 'Sushi arts and culinary precision.','https://res.cloudinary.com/jnto/image/upload/w_1080,h_720,c_fill,f_auto,fl_lossy,q_60/v1/media/filer_public/8b/e0/8be0bf94-fce1-4a77-a31b-9cee7bf19a16/20160422_hakodate_1778_l_bgkldl','https://media.istockphoto.com/id/1365977387/photo/ramen-with-steaming-sizzle.jpg?s=612x612&w=0&k=20&c=8-Dij3YocgfVa2kj37msXT_iqzIgbqq0Ta3c1G4_-A0=','https://travelnation.co.uk/sites/default/files/900x600-japan-hokkaido-shikisei-hill-biei.jpg');
+                h+=card(isBN ? 'প্যারিস, ফ্রান্স' : 'Paris,France', isBN ? 'পেস্ট্রি এবং সূক্ষ্ম খাবারের জন্য বিশ্ব কেন্দ্র।' : 'The world center for pastries and fine dining.','https://www.theartofgallivanting.com/web/images/destinations/europe/france/paris/about/Paris-About-1000.jpg','https://media.istockphoto.com/id/1403617423/photo/young-woman-tourist-in-sun-hat-and-white-dress-standing-in-front-of-eiffel-tower-in-paris-at.jpg?s=612x612&w=0&k=20&c=5M4C_uB1F7HVhLG1Z82yn3uthqAU_arGvpJiNO88bhg=','https://www.envoyage.com/sites/default/files/styles/full_size/public/Dest_Paris_Landing.jpg?itok=y9V2vJXd');
+                h+=card(isBN ? 'সেভিল, স্পেন' : 'Seville,Spain', isBN ? 'তপস সংস্কৃতি এবং প্রাণবন্ত খাদ্য বাজারের জীবন।' : 'Tapas culture and vibrant food market life.','https://www.reuters.com/resizer/v2/https%3A%2F%2Farchive-images.prod.global.a201836.reutersmedia.net%2F2016%2F04%2F06%2F2016-04-06T020619Z_2291_GF10000362417_RTRMADP_0_SPAIN-CULTURE.JPG?auth=ea20794042fba7b205cf3ead9ca48d377ebb9b989de6f7808de8d54a3db53863&width=1920&quality=80','https://www.annum-munir.com/hubfs/Images/Adventure/Seville/muslim-travel-guide-Seville-Spain.jpg','https://media.istockphoto.com/id/1001413008/photo/young-women-dance-flamenco-on-plaza-de-espana-in-seville-spain.jpg?s=612x612&w=0&k=20&c=MaO_XwI3KmD6WvEsoHPD00_ZRHPueDOz5tXoaYdQqck=');
+                h+=card(isBN ? 'কানকুন, মেক্সিকো' : 'Cancun,Mexico', isBN ? 'খাঁটি মায়ান-মেক্সিকান রন্ধনশৈলী এবং স্ট্রিট ফুড।' : 'Authentic Mayan-Mexican cuisine and street food.','https://www.shutterstock.com/image-photo/cancun-quintana-roo-mexico-jan-600nw-2572924049.jpg','https://expertvagabond.com/wp-content/uploads/cancun-things-to-do-guide.jpg','https://i2.pickpik.com/photos/653/966/501/xcaret-cancun-mexico-vacation-e270c1c0d398909ff04542e6b9035499.jpg');
+                h+=card(isBN ? 'বালি, ইন্দোনেশিয়া' : 'Bali,Indonesia', isBN ? 'বিদেশী বালিনিজ রিজস্টাফেল এবং সামুদ্রিক খাবারের ঐতিহ্য।' : 'Exotic balinese rijsttafel and seafood traditions.','https://www.outlooktravelmag.com/media/bali-1-1679062958.profileImage.2x-1536x884.webp','https://media.istockphoto.com/id/1284142814/photo/balinese-rijsttafel-with-sate-lilit-pork-satay-gedang-mekuah-chicken-tum-fried-shrimp.jpg?s=612x612&w=0&k=20&c=eKpS6taK7-81m7qvKx-DBt4znb4VzKVfk_MEnRk5LHY=','https://media2.thrillophilia.com/images/photos/000/106/267/original/1530258837_shutterstock_725111986.jpg?w=753&h=450&dpr=1.5');
+            }else if(val==='arts'){
+                h+=card(isBN ? 'সেভিল, স্পেন' : 'Seville,Spain', isBN ? 'আবেগপ্রবণ ফ্ল্যামেনকো শিল্পের জন্মস্থান।' : 'The birthplace of Passionate Flamenco arts.','https://www.reuters.com/resizer/v2/https%3A%2F%2Farchive-images.prod.global.a201836.reutersmedia.net%2F2016%2F04%2F06%2F2016-04-06T020619Z_2291_GF10000362417_RTRMADP_0_SPAIN-CULTURE.JPG?auth=ea20794042fba7b205cf3ead9ca48d377ebb9b989de6f7808de8d54a3db53863&width=1920&quality=80','https://www.annum-munir.com/hubfs/Images/Adventure/Seville/muslim-travel-guide-Seville-Spain.jpg','https://media.istockphoto.com/id/1001413008/photo/young-women-dance-flamenco-on-plaza-de-espana-in-seville-spain.jpg?s=612x612&w=0&k=20&c=MaO_XwI3KmD6WvEsoHPD00_ZRHPueDOz5tXoaYdQqck=');
+                h+=card(isBN ? 'ফুকেট, থাইল্যান্ড' : 'Phuket,Thailand', isBN ? 'সাংস্কৃতিক নৃত্য এবং সমৃদ্ধ ঐতিহাসিক থিয়েটার শিল্প।' : 'Cultural dances and rich historic theater arts.','https://acko-cms.ackoassets.com/Places_to_visit_in_Phuket_53347e9808.png','https://www.travelonline.com/phuket/culture-and-history/dance-thailand-dance-thailand-culture-86525-banner.jpg','https://media1.thrillophilia.com/filestore/wgvrkd07n7lln0ozmovzmebemcah_Temples_In_Phuket_fae9d3afca.jpg?w=400&dpr=2');
+                h+=card(isBN ? 'রিও ডি জেনিরো' : 'Rio De Janeiro', isBN ? 'উচ্চ-শক্তির স্ট্রিট ডান্স এবং কার্নিভাল আর্টস।' : 'High-energy street dance and carnival arts.','https://www.datocms-assets.com/34574/1654715173-1.jpg?auto=format&fit=max&w=1200','https://www.touropia.com/gfx/b/2017/05/espanola_way_miami-1.jpg','https://media.timeout.com/images/106127659/750/562/image.jpg');
+                h+=card(isBN ? 'ফিজি' : 'Fiji', isBN ? 'ঐতিহ্যবাহী বোদু বেরু এবং দ্বীপ পরিবেশনা।' : 'Traditional Bodu Beru and island performances.','https://media2.thrillophilia.com/images/photos/000/347/502/original/1598510542_shutterstock_1133695913.jpg?w=753&h=450&dpr=1.5','https://eatdrinkandbekerry.net/wp-content/uploads/2022/01/Westin-Kitchen-Grill-Dining.jpg','https://media2.thrillophilia.com/images/photos/000/347/541/original/1598513371_shutterstock_1086033926.jpg?w=753&h=450&dpr=1.5');
+                h+=card(isBN ? 'মালদ্বীপ' : 'Maldives', isBN ? 'দ্বীপের ঐতিহ্যবাহী নৃত্য এবং স্থানীয় নৌকা তৈরি।' : 'Island heritage dances and local boat crafting.','https://www.gokitetours.com/wp-content/uploads/2024/09/Best-Places-to-Visit-in-Male-Maldives-1200x675.webp','https://img.traveltriangle.com/blog/wp-content/uploads/2020/01/Places-To-Visit-In-Maldives_11th-jun1.jpg','https://www.maldives.com/_next/image?url=https%3A%2F%2Fmaldives.com%2Ffehurihi%2Fuploads%2FMaldives_Bodu_Beru_Dance_ebefae71af.jpg&w=3840&q=75');
+            }else if(val==='modern'){
+                h+=card(isBN ? 'মায়ামি, মার্কিন যুক্তরাষ্ট্র' : 'Miami,USA', isBN ? 'উচ্চ-শক্তির নাইটলাইফ এবং আর্ট ডেকো আধুনিক শৈলী।' : 'High-energy nightlife and art deco modern style.','https://www.datocms-assets.com/34574/1654715173-1.jpg?auto=format&fit=max&w=1200','https://www.touropia.com/gfx/b/2017/05/espanola_way_miami-1.jpg','https://media.timeout.com/images/106127659/750/562/image.jpg');
+                h+=card(isBN ? 'আমস্টারডাম, নেদারল্যান্ডস' : 'Amsterdam,Netherlands', isBN ? 'আধুনিক খালের ধারের সামাজিক জীবন এবং টেক হাব।' : 'Modern canal-side social life and tech hubs.','https://www.outlooktravelmag.com/media/amsterdam-1-1679061661.profileImage.2x-1536x884.webp','https://cdn1.matadornetwork.com/blogs/1/2019/11/self-portrait-of-Vincent-Van-Gog-1200x805.jpg','https://www.goindigo.in/content/dam/s6web/in/en/assets/Destinations/international/amsterdam/no%20credit%20amster.png');
+                h+=card(isBN ? 'কুইন্সটাউন, নিউজিল্যান্ড' : 'Queenstown,NZ', isBN ? 'বিশ্বমানের অ্যাডভেঞ্চার স্পোর্টসের একটি আধুনিক কেন্দ্র।' : 'A modern hub for world-class adventure sports.','https://upload.wikimedia.org/wikipedia/commons/c/c9/Queenstown_1_%288168013172%29.jpg','https://i.cdn.newsbytesapp.com/images/28720721710802056.jpeg','https://www.newzealand.com/assets/Tourism-NZ/Queenstown/img-1536052373-8698-8672-3696645585_340259a696_o__aWxvdmVrZWxseQo_FocalPointCropWzQzMCw2MzAsNDYsNjYsNzUsImpwZyIsNjUsMi41XQ.jpg');
+                h+=card(isBN ? 'প্যারিস, ফ্রান্স' : 'Paris,France', isBN ? 'সমসাময়িক ফ্যাশন ডিস্ট্রিক্ট এবং বিলাসবহুল জীবন।' : 'Contemporary fashion districts and luxury life.','https://www.theartofgallivanting.com/web/images/destinations/europe/france/paris/about/Paris-About-1000.jpg','https://media.istockphoto.com/id/1403617423/photo/young-woman-tourist-in-sun-hat-and-white-dress-standing-in-front-of-eiffel-tower-in-paris-at.jpg?s=612x612&w=0&k=20&c=5M4C_uB1F7HVhLG1Z82yn3uthqAU_arGvpJiNO88bhg=','https://www.envoyage.com/sites/default/files/styles/full_size/public/Dest_Paris_Landing.jpg?itok=y9V2vJXd');
+                h+=card(isBN ? 'ব্যানফ, কানাডা' : 'Banff,Canada', isBN ? 'পার্বত্য ল্যান্ডস্কেপে আধুনিক রিসোর্ট লিভিং।' : 'Modern resort living in a mountain landscape.','https://www.rvcj.com/wp-content/uploads/2024/03/6-Banff.jpg','https://media.istockphoto.com/id/514773355/photo/landscape-sunset-view-of-morain-lake-and-mountain-range.jpg?s=612x612&w=0&k=20&c=cgoEjmz16_8XqglLR-BprRBnT8s9glyLJBJXoTYuJmM=','https://media.istockphoto.com/id/1408749014/photo/sunrise-clouds-over-a-mountain-road-through-the-town-of-banff.jpg?s=612x612&w=0&k=20&c=58-GDBLM6hvbq-qXbFsilmcJUj5KYqf2hzGopXW8CL4=');
+            }
+            res.innerHTML=h;
+        }
+    </script>
+</body>
+</html>
